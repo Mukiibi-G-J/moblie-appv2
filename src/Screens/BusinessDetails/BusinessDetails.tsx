@@ -448,7 +448,7 @@ const BusinessDetails: React.FC = () => {
             />
           </QuickIconPressable>
           <Text style={[styles.topTitle, {color: colors.textPrimary}]}>
-            Company & Billing
+            {Platform.OS === 'ios' ? 'Company' : 'Company & Billing'}
           </Text>
           <View style={styles.headerTrailingSpacer} />
         </View>
@@ -580,9 +580,13 @@ const BusinessDetails: React.FC = () => {
                 {cardTitle}
               </Text>
               <Text style={[styles.cardSubtitle, {color: colors.textSecondary}]}>
-                {isCompanyAdmin
-                  ? 'Edit company contact details and manage billing.'
-                  : 'Company details, billing status, and remaining days.'}
+                {Platform.OS === 'ios'
+                  ? isCompanyAdmin
+                    ? 'Edit company contact details.'
+                    : 'Company details.'
+                  : isCompanyAdmin
+                    ? 'Edit company contact details and manage billing.'
+                    : 'Company details, billing status, and remaining days.'}
               </Text>
             </View>
 
@@ -708,10 +712,12 @@ const BusinessDetails: React.FC = () => {
               </>
             ) : null}
 
-            {subscriptionOverview ? (
+            {/* Plans and payment are not offered on iOS (App Review 3.1.1). */}
+            {subscriptionOverview && Platform.OS !== 'ios' ? (
               <SubscriptionOverviewPanel overview={subscriptionOverview} />
             ) : null}
 
+            {Platform.OS !== 'ios' ? (
             <TouchableOpacity
               style={[
                 styles.modulesLinkCard,
@@ -739,6 +745,7 @@ const BusinessDetails: React.FC = () => {
                 ]}
               />
             </TouchableOpacity>
+            ) : null}
           </ScrollView>
         )}
       </View>

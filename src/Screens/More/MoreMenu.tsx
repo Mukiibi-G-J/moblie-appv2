@@ -346,7 +346,7 @@ const MoreMenu: React.FC = () => {
       onPress?: () => void;
       style?: 'cancel' | 'destructive';
     }> = [];
-    if (canManageCompany) {
+    if (canManageCompany && Platform.OS !== 'ios') {
       options.push({
         text: 'All modules & plan',
         onPress: () => navigate('AvailableModules', undefined),
@@ -589,7 +589,7 @@ const MoreMenu: React.FC = () => {
         rows: [
           {
             key: 'companyBilling',
-            label: 'Company & Billing',
+            label: Platform.OS === 'ios' ? 'Company' : 'Company & Billing',
             icon: icons.company,
             visible: canManageCompany,
             onPress: () => navigate('BusinessDetails', undefined),
@@ -673,7 +673,7 @@ const MoreMenu: React.FC = () => {
             key: 'availableModules',
             label: 'All modules & plan',
             icon: icons.coupon,
-            visible: canManageCompany,
+            visible: canManageCompany && Platform.OS !== 'ios',
             onPress: () => navigate('AvailableModules', undefined),
           },
           {
@@ -837,7 +837,7 @@ const MoreMenu: React.FC = () => {
             style={[styles.topBarIcon, { tintColor: colors.textPrimary }]}
           />
         </Pressable>
-        {canManageCompany ? (
+        {canManageCompany && Platform.OS !== 'ios' ? (
           <Pressable
             {...quickPressProps}
             onPress={() => navigate('Subscription', undefined)}
