@@ -85,6 +85,16 @@ export default function SubscriptionPage() {
             </Text>
           </TouchableOpacity>
         ) : null}
+        {accessLocked ? (
+          <TouchableOpacity
+            style={styles.secondaryButton}
+            onPress={() => navigation.navigate('DeleteAccount')}
+            activeOpacity={ICON_BUTTON_ACTIVE_OPACITY}>
+            <Text style={[styles.secondaryText, {color: colors.textSecondary}]}>
+              Delete account
+            </Text>
+          </TouchableOpacity>
+        ) : null}
       </View>
     </SafeAreaView>
   );

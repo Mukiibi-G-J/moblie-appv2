@@ -22,7 +22,11 @@ import {navigationRef} from '../hooks/NavigationService';
 import {isSubscriptionExpiredError} from '../utils/subscriptionExpired';
 import {getPinSetupPending} from '../storage/restaurantDeviceStorage';
 
-const BILLING_ROUTES = new Set(['Subscription', 'SubscriptionMobileMoney']);
+const BILLING_ROUTES = new Set([
+  'Subscription',
+  'SubscriptionMobileMoney',
+  'DeleteAccount',
+]);
 
 function useCurrentRouteName(): string | undefined {
   const [name, setName] = useState<string | undefined>(() =>

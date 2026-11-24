@@ -19,6 +19,20 @@ import {
 } from '../utils/subscriptionExpired';
 import {assertApiNotSimulatedOffline} from '../utils/simulatedOfflineGate';
 
+/** 423: the company is scheduled for deletion; only cancel and log out remain. */
+function redirectIfCompanyDeletionPending(error: any): boolean {
+  if (
+    error?.response?.status !== 423 ||
+    error?.response?.data?.code !== 'company_deletion_pending'
+  ) {
+    return false;
+  }
+  if (navigationRef.current?.getCurrentRoute()?.name !== 'DeleteAccount') {
+    navigate('DeleteAccount', undefined);
+  }
+  return true;
+}
+
 interface ApiConfig {
   baseURL: string;
   timeout?: number;
@@ -270,6 +284,10 @@ const createAxiosInstance = (tenant?: string) => {
         });
       }
 
+      if (redirectIfCompanyDeletionPending(error)) {
+        return Promise.reject(error);
+      }
+
       // Handle 402 subscription expiry *before* rejecting `data.detail`.
       // Otherwise callers only see the detail string and no redirect happens.
       try {
@@ -469,6 +487,10 @@ class ApiService {
       method: error.config?.method,
       data: error.response?.data,
     };
+
+    if (redirectIfCompanyDeletionPending(error)) {
+      return Promise.reject(error);
+    }
 
     // Handle 402 subscription expiry before extracting `detail`.
     try {

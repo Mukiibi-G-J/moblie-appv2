@@ -31,6 +31,7 @@ import { navigationRef } from './src/hooks/NavigationService';
 import Settings from './src/Screens/Settings/Settings';
 import LocalDatabase from './src/Screens/Settings/LocalDatabase';
 import ProfileScreen from './src/Screens/Profile/ProfileScreen';
+import DeleteAccount from './src/Screens/Profile/DeleteAccount';
 import SyncQueue from './src/Screens/Sync/SyncQueue';
 import NfcTest from './src/Screens/NfcTest/NfcTest';
 import BusinessDetails from './src/Screens/BusinessDetails/BusinessDetails';
@@ -495,6 +496,11 @@ const AppNavigator = () => {
               name="Profile"
               component={ProfileScreen}
               options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="DeleteAccount"
+              component={DeleteAccount}
+              options={{ headerShown: false, gestureEnabled: false }}
             />
             <Stack.Screen
               name="SyncQueue"

@@ -693,6 +693,18 @@ const ProfileScreen = () => {
                 </Text>
               </View>
             ) : null}
+
+            {app?.impersonation ? null : (
+              <TouchableOpacity
+                style={[styles.secondaryBtn, {borderColor: colors.border}]}
+                onPress={() => navigation.navigate('DeleteAccount')}
+                accessibilityRole="button"
+                activeOpacity={0.85}>
+                <Text style={[styles.secondaryBtnText, {color: '#C62828'}]}>
+                  Delete account
+                </Text>
+              </TouchableOpacity>
+            )}
           </ScrollView>
         )}
 
