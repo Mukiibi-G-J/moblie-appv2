@@ -2690,7 +2690,8 @@ const EditItemModal = ({
 
         {/* Native gallery picker is used instead of in-app modal */}
         <Toast config={appToastConfig} position="top" topOffset={48} />
-      </Modal>
+      {/* iOS can only present a modal from the top-most one: the modals below are
+          opened from this screen, so they must render inside it, not as siblings. */}
       <Modal
         visible={inventoryEntriesVisible && visible}
         transparent
@@ -2877,6 +2878,7 @@ const EditItemModal = ({
           );
         }}
       />
+      </Modal>
     </>
   );
 };
