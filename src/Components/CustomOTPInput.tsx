@@ -4,6 +4,7 @@ import { SIZES } from '../constants';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { radii } from '../design-system/theme';
+import { subscribeToSmsCode } from '../services/SmsCodeRetriever';
 
 /** Match Login / Sign-up primary CTA */
 const BRAND_FOCUS = '#005151';
@@ -37,6 +38,16 @@ const CustomOTPInput: React.FC<CustomOTPInputProps> = ({
             onCodeFilled(code);
         }
     };
+
+    // Android: fill in the code from the SMS automatically (see SmsCodeRetriever).
+    const handleChangeRef = React.useRef(handleChange);
+    handleChangeRef.current = handleChange;
+    React.useEffect(() => {
+        if (!editable) {
+            return undefined;
+        }
+        return subscribeToSmsCode(pinCount, code => handleChangeRef.current(code));
+    }, [pinCount, editable]);
 
     const renderCell = ({ index, symbol, isFocused }) => {
         return (
@@ -76,6 +87,7 @@ const CustomOTPInput: React.FC<CustomOTPInputProps> = ({
             rootStyle={styles.codeFieldRoot}
             keyboardType="number-pad"
             textContentType="oneTimeCode"
+            autoComplete="sms-otp"
             editable={editable}
             renderCell={renderCell}
         />

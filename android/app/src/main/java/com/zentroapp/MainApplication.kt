@@ -14,6 +14,7 @@ import com.facebook.soloader.SoLoader
 import com.zentroapp.customerdisplay.CustomerDisplayPackage
 import com.zentroapp.nfc.NfcProbePackage
 import com.zentroapp.pdf.PdfDownloadPackage
+import com.zentroapp.sms.SmsRetrieverPackage
 
 class MainApplication : Application(), ReactApplication {
 
@@ -24,6 +25,7 @@ class MainApplication : Application(), ReactApplication {
               add(PdfDownloadPackage())
               add(CustomerDisplayPackage())
               add(NfcProbePackage())
+              add(SmsRetrieverPackage())
             }
 
         override fun getJSMainModuleName(): String = "index"

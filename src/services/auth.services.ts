@@ -6,6 +6,7 @@ import {
 } from '../axios/axios';
 import AsyncStorage from '@react-native-async-storage/async-storage'; // Import AsyncStorage
 import Toast from 'react-native-toast-message';
+import {armSmsCodeRetriever} from './SmsCodeRetriever';
 import type {AuthImpersonation, AuthMeSession, AuthNavItem} from '../types/auth';
 interface LoginResponse {
   access: string;
@@ -32,6 +33,8 @@ export const loginUser = async (credentials: {
     const cleanTenant = tenant.trim();
     const axiosInstance = createAxiosInstance(cleanTenant);
 
+    // Sign-in may text a verification code: listen before the SMS can arrive (Android).
+    await armSmsCodeRetriever();
     const response = await axiosInstance.post('/api/auth/token/', credentials);
     await AsyncStorage.setItem('accessToken', response.data.access);
 
@@ -67,6 +70,7 @@ export const resendOtp = async (email: string) => {
     const tenant = (await AsyncStorage.getItem('tenant')) || undefined;
     const cleanTenant = tenant?.trim();
     const axiosInstance = createAxiosInstance(cleanTenant);
+    await armSmsCodeRetriever();
     const response = await axiosInstance.post('/api/auth/resend-otp/', {email});
     return response;
   } catch (error) {
