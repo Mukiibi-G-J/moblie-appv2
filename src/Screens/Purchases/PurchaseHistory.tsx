@@ -373,7 +373,7 @@ const PurchaseHistory = () => {
             style={
               currentPage === 1
                 ? styles.disabledButtonText
-                : styles.pageButtonText
+                : [styles.pageButtonText, {color: colors.accent}]
             }>
             ⟨ Previous
           </Text>
@@ -400,7 +400,7 @@ const PurchaseHistory = () => {
             style={
               currentPage === (totalPages || 0)
                 ? styles.disabledButtonText
-                : styles.pageButtonText
+                : [styles.pageButtonText, {color: colors.accent}]
             }>
             Next ⟩
           </Text>
@@ -493,7 +493,7 @@ const PurchaseHistory = () => {
     if (isLoading) {
       return (
         <View style={[styles.listFlex, styles.loadingContainer]}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.accent} />
           <Text style={[styles.loadingText, {color: colors.textSecondary}]}>
             Loading purchases...
           </Text>
@@ -588,7 +588,7 @@ const PurchaseHistory = () => {
             refreshing={refreshing}
             onRefresh={onRefresh}
             colors={[COLORS.primary]}
-            tintColor={COLORS.primary}
+            tintColor={colors.accent}
           />
         }
       />
@@ -696,7 +696,7 @@ const PurchaseHistory = () => {
                   <Text style={[styles.infoLabel, {color: colors.textSecondary}]}>
                     Total:
                   </Text>
-                  <Text style={styles.totalAmount}>
+                  <Text style={[styles.totalAmount, {color: colors.accent}]}>
                     {formatCurrencyCompact(selectedItem.total_amount || 0)}
                   </Text>
                 </View>
@@ -735,7 +735,7 @@ const PurchaseHistory = () => {
                           {parseFloat(line.unit_cost || '0').toLocaleString()}
                         </Text>
                       </View>
-                      <Text style={styles.lineItemTotal}>
+                      <Text style={[styles.lineItemTotal, {color: colors.accent}]}>
                         Total: {getLocalCurrencyCode()}{' '}
                         {parseFloat(line.total_amount || '0').toLocaleString()}
                       </Text>
@@ -837,7 +837,7 @@ const PurchaseHistory = () => {
           />
           {searchLoading ? (
             <View style={styles.searchLoadingPill}>
-              <ActivityIndicator size="small" color={COLORS.primary} />
+              <ActivityIndicator size="small" color={colors.accent} />
             </View>
           ) : null}
           <TouchableOpacity
@@ -935,7 +935,7 @@ const PurchaseHistory = () => {
                           borderColor: colors.border,
                         },
                         activeFilter === filter.id &&
-                          styles.stockFilterButtonActive,
+                          [styles.stockFilterButtonActive, {borderColor: colors.accent}],
                       ]}
                       onPress={() => setActiveFilter(filter.id)}
                       activeOpacity={0.7}>
@@ -944,7 +944,7 @@ const PurchaseHistory = () => {
                           styles.stockFilterButtonText,
                           {color: colors.textSecondary},
                           activeFilter === filter.id &&
-                            styles.stockFilterButtonTextActive,
+                            [styles.stockFilterButtonTextActive, {color: colors.accent}],
                         ]}>
                         {filter.label}
                       </Text>
@@ -976,7 +976,7 @@ const PurchaseHistory = () => {
                           borderColor: colors.border,
                         },
                         statusFilter === option.value &&
-                          styles.stockFilterButtonActive,
+                          [styles.stockFilterButtonActive, {borderColor: colors.accent}],
                       ]}
                       onPress={() => setStatusFilter(option.value as any)}
                       activeOpacity={0.7}>
@@ -985,7 +985,7 @@ const PurchaseHistory = () => {
                           styles.stockFilterButtonText,
                           {color: colors.textSecondary},
                           statusFilter === option.value &&
-                            styles.stockFilterButtonTextActive,
+                            [styles.stockFilterButtonTextActive, {color: colors.accent}],
                         ]}>
                         {option.label}
                       </Text>

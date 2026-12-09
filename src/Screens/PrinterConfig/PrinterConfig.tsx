@@ -520,7 +520,7 @@ const PrinterConfig: React.FC = () => {
             accessibilityLabel="Printer setup help">
             <Image
               source={icons.help as any}
-              style={[styles.headerHelpIcon, {tintColor: COLORS.primary3}]}
+              style={[styles.headerHelpIcon, {tintColor: colors.accent}]}
               resizeMode="contain"
             />
           </TouchableOpacity>
@@ -531,7 +531,7 @@ const PrinterConfig: React.FC = () => {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled">
-          <Text style={[styles.sectionTitle, {color: COLORS.primary3}]}>
+          <Text style={[styles.sectionTitle, {color: colors.accent}]}>
             Printer type
           </Text>
           <Text style={[styles.sectionSubtitle, {color: colors.textSecondary}]}>
@@ -569,7 +569,7 @@ const PrinterConfig: React.FC = () => {
                 style={[
                   styles.sectionTitle,
                   styles.sectionTitleSpaced,
-                  {color: COLORS.primary3},
+                  {color: colors.accent},
                 ]}>
                 Bluetooth printer
               </Text>
@@ -684,7 +684,7 @@ const PrinterConfig: React.FC = () => {
                     backgroundColor: COLORS.transparentPrimary,
                   },
                 ]}>
-                <Text style={[styles.infoCardTitle, {color: COLORS.primary3}]}>
+                <Text style={[styles.infoCardTitle, {color: colors.accent}]}>
                   Setup tips
                 </Text>
                 <Text style={[styles.infoCardBody, {color: colors.textSecondary}]}>
@@ -702,7 +702,7 @@ const PrinterConfig: React.FC = () => {
                 style={[
                   styles.sectionTitle,
                   styles.sectionTitleSpaced,
-                  {color: COLORS.primary3},
+                  {color: colors.accent},
                 ]}>
                 USB thermal printer
               </Text>
@@ -819,7 +819,7 @@ const PrinterConfig: React.FC = () => {
                     backgroundColor: COLORS.transparentPrimary,
                   },
                 ]}>
-                <Text style={[styles.infoCardTitle, {color: COLORS.primary3}]}>
+                <Text style={[styles.infoCardTitle, {color: colors.accent}]}>
                   Setup tips
                 </Text>
                 <Text style={[styles.infoCardBody, {color: colors.textSecondary}]}>
@@ -844,7 +844,7 @@ const PrinterConfig: React.FC = () => {
               disabled={isTesting}
               activeOpacity={0.85}>
               {isTesting ? (
-                <ActivityIndicator color={COLORS.primary} size="small" />
+                <ActivityIndicator color={colors.accent} size="small" />
               ) : (
                 <Text style={[styles.secondaryTestButtonText, {color: colors.text}]}>
                   Quick test
@@ -872,7 +872,7 @@ const PrinterConfig: React.FC = () => {
             onPress={showTestPrintOptions}
             disabled={isTesting}
             activeOpacity={0.7}>
-            <Text style={[styles.testButtonHelp, {color: COLORS.primary}]}>
+            <Text style={[styles.testButtonHelp, {color: colors.accent}]}>
               Or choose test type…
             </Text>
           </TouchableOpacity>

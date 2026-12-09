@@ -510,7 +510,7 @@ export default function Home() {
   const renderOutlineCta = (
     label: string,
     onPress: () => void,
-    accent: string = COLORS.primary,
+    accent: string = colors.accent,
   ) => (
     <TouchableOpacity
       onPress={onPress}
@@ -551,7 +551,7 @@ export default function Home() {
           <View style={[styles.metricCard, isWide && styles.bannerCell, cardSurface]}>
             {kpiLoading ? (
               <View style={styles.metricLoading}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={colors.accent} />
               </View>
             ) : (
               <>
@@ -690,7 +690,7 @@ export default function Home() {
               hitSlop={ICON_BUTTON_HIT_SLOP}
               accessibilityRole="button"
               accessibilityLabel="See all financial reports">
-              <Text style={[styles.seeAllText, {color: COLORS.primary}]}>
+              <Text style={[styles.seeAllText, {color: colors.accent}]}>
                 See all
               </Text>
             </TouchableOpacity>
@@ -724,7 +724,7 @@ export default function Home() {
                     source={icons.reports}
                     style={[
                       styles.transactionIcon,
-                      {tintColor: COLORS.primary},
+                      {tintColor: colors.accent},
                     ]}
                   />
                 </View>
@@ -795,7 +795,7 @@ export default function Home() {
           <TouchableOpacity
             onPress={() => navigation.navigate('SalesHistory' as never)}
             hitSlop={ICON_BUTTON_HIT_SLOP}>
-            <Text style={[styles.seeAllText, {color: COLORS.primary}]}>
+            <Text style={[styles.seeAllText, {color: colors.accent}]}>
               See all
             </Text>
           </TouchableOpacity>
@@ -804,7 +804,7 @@ export default function Home() {
         <View style={[styles.listCard, cardSurface]}>
           {transactionsLoading ? (
             <View style={styles.metricLoading}>
-              <ActivityIndicator size="small" color={COLORS.primary} />
+              <ActivityIndicator size="small" color={colors.accent} />
             </View>
           ) : txPreview.length > 0 ? (
             <FlatList
@@ -837,7 +837,7 @@ export default function Home() {
                         source={icons.cart}
                         style={[
                           styles.transactionIcon,
-                          {tintColor: COLORS.primary},
+                          {tintColor: colors.accent},
                         ]}
                       />
                     </View>
@@ -926,7 +926,7 @@ export default function Home() {
             refreshing={refreshing}
             onRefresh={onRefresh}
             colors={[COLORS.primary]}
-            tintColor={COLORS.primary}
+            tintColor={colors.accent}
             title="Pull to refresh"
             titleColor={colors.textSecondary}
             progressBackgroundColor={colors.surface}
@@ -1026,7 +1026,7 @@ export default function Home() {
                   ]}>
                   <Image
                     source={action.icon}
-                    style={[styles.sheetIcon, {tintColor: COLORS.primary}]}
+                    style={[styles.sheetIcon, {tintColor: colors.accent}]}
                   />
                 </View>
                 <Text

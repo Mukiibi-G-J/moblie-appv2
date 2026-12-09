@@ -98,7 +98,7 @@ const FormInput: React.FC<FormInputProps> = ({
 
         {isLoading && (
           <View style={styles.endIconContainer}>
-            <ActivityIndicator size="small" color={COLORS.primary} />
+            <ActivityIndicator size="small" color={colors.accent} />
           </View>
         )}
 

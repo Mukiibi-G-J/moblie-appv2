@@ -314,7 +314,7 @@ const SyncQueue = () => {
             </View>
 
             {detailLoading ? (
-              <ActivityIndicator style={styles.modalLoader} color={COLORS.primary} />
+              <ActivityIndicator style={styles.modalLoader} color={colors.accent} />
             ) : detailError ? (
               <Text style={[styles.errorText, styles.modalBody]}>
                 {detailError}

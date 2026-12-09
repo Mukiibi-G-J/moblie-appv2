@@ -16,6 +16,8 @@ export type SemanticColors = {
   tabInactive: string;
   iconMuted: string;
   backButtonBg: string;
+  /** Brand accent for text, icons and outlines on screen surfaces. */
+  accent: string;
 };
 
 export const lightColors: SemanticColors = {
@@ -34,6 +36,7 @@ export const lightColors: SemanticColors = {
   tabInactive: '#FFFFFF',
   iconMuted: '#999999',
   backButtonBg: '#eafaf8',
+  accent: '#005151', // COLORS.primary
 };
 
 export const darkColors: SemanticColors = {
@@ -52,4 +55,6 @@ export const darkColors: SemanticColors = {
   tabInactive: '#2C2C2C',
   iconMuted: '#A0A0A0',
   backButtonBg: '#3A3A3A',
+  // Dark teal disappears on dark surfaces; accents turn white.
+  accent: '#FFFFFF',
 };

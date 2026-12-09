@@ -305,7 +305,7 @@ const RestaurantPinSignIn = () => {
         style={[styles.screen, {backgroundColor: colors.background}]}
         edges={['top', 'left', 'right', 'bottom']}>
         <View style={styles.loadingGate}>
-          <ActivityIndicator color={COLORS.primary} />
+          <ActivityIndicator color={colors.accent} />
         </View>
       </SafeAreaView>
     );
@@ -321,7 +321,7 @@ const RestaurantPinSignIn = () => {
             style={[styles.avatar, {backgroundColor: colors.backButtonBg}]}>
             <Image
               source={icons.lock}
-              style={[styles.lockIcon, {tintColor: COLORS.primary}]}
+              style={[styles.lockIcon, {tintColor: colors.accent}]}
               resizeMode="contain"
             />
           </View>
@@ -357,19 +357,19 @@ const RestaurantPinSignIn = () => {
         <View style={[styles.header, isShort && styles.headerShort]}>
           <View style={[styles.avatar, {backgroundColor: colors.backButtonBg}]}>
             {initial ? (
-              <Text style={[styles.avatarText, {color: COLORS.primary}]}>
+              <Text style={[styles.avatarText, {color: colors.accent}]}>
                 {initial}
               </Text>
             ) : (
               <Image
                 source={icons.lock}
-                style={[styles.lockIcon, {tintColor: COLORS.primary}]}
+                style={[styles.lockIcon, {tintColor: colors.accent}]}
                 resizeMode="contain"
               />
             )}
           </View>
           <Text
-            style={[styles.brand, {color: COLORS.primary}]}
+            style={[styles.brand, {color: colors.accent}]}
             numberOfLines={1}>
             {brandTitle}
           </Text>
@@ -399,7 +399,7 @@ const RestaurantPinSignIn = () => {
                 <View
                   style={[
                     styles.dot,
-                    filled ? styles.dotFilled : styles.dotEmpty,
+                    filled ? [styles.dotFilled, {borderColor: colors.accent}] : styles.dotEmpty,
                   ]}
                 />
               </Animated.View>
@@ -409,7 +409,7 @@ const RestaurantPinSignIn = () => {
 
         <View style={styles.statusSlot}>
           {loading ? (
-            <ActivityIndicator color={COLORS.primary} />
+            <ActivityIndicator color={colors.accent} />
           ) : message ? (
             <View style={styles.errorPill}>
               <Text style={styles.errorText}>{message}</Text>

@@ -1006,7 +1006,7 @@ const SalesHistory = () => {
         }}>
         <Text
           style={[
-            styles.customDateButtonText,
+            [styles.customDateButtonText, {color: colors.accent}],
             dateFilter === 'custom' && styles.dateFilterChipTextActive,
           ]}>
           {dateFilter === 'custom' && dateFrom && dateTo
@@ -1040,7 +1040,7 @@ const SalesHistory = () => {
                 setPaymentMethodIdFilter('');
               }}
               style={[styles.clearFiltersButton, t.clearFiltersBtn]}>
-              <Text style={styles.clearFiltersButtonText}>Clear all</Text>
+              <Text style={[styles.clearFiltersButtonText, {color: colors.accent}]}>Clear all</Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setShowFilters(false)}
@@ -1394,7 +1394,7 @@ const SalesHistory = () => {
             showsVerticalScrollIndicator={false}>
             {detailLoading ? (
               <View style={styles.detailLoadingRow}>
-                <ActivityIndicator color={COLORS.primary} />
+                <ActivityIndicator color={colors.accent} />
                 <Text style={[styles.loadingText, t.loadingText]}>
                   Loading line items…
                 </Text>
@@ -1690,7 +1690,7 @@ const SalesHistory = () => {
 
       {loading && sales.length === 0 ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.accent} />
           <Text style={[styles.loadingText, t.loadingText]}>
             Loading sales…
           </Text>
@@ -1733,7 +1733,7 @@ const SalesHistory = () => {
               refreshing={refreshing}
               onRefresh={onRefresh}
               colors={[COLORS.primary]}
-              tintColor={COLORS.primary}
+              tintColor={colors.accent}
             />
           }
           onEndReached={handleLoadMore}
@@ -1741,7 +1741,7 @@ const SalesHistory = () => {
           ListFooterComponent={
             isFetchingNextPage ? (
               <View style={styles.footerLoader}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={colors.accent} />
               </View>
             ) : null
           }

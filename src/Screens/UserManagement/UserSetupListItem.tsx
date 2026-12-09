@@ -85,7 +85,7 @@ const UserSetupListItem: React.FC<UserSetupListItemProps> = ({
         ]}
         onPress={onEdit ? () => onEdit(setup) : undefined}>
         <View style={[styles.avatar, {backgroundColor: colors.backButtonBg}]}>
-          <Text style={styles.avatarText}>{initials}</Text>
+          <Text style={[styles.avatarText, {color: colors.accent}]}>{initials}</Text>
         </View>
 
         <View style={styles.content}>
@@ -103,7 +103,7 @@ const UserSetupListItem: React.FC<UserSetupListItemProps> = ({
             <View style={styles.flagsRow}>
               {flags.map(flag => (
                 <View key={flag} style={styles.flag}>
-                  <Text style={styles.flagText}>{flag}</Text>
+                  <Text style={[styles.flagText, {color: colors.accent}]}>{flag}</Text>
                 </View>
               ))}
             </View>

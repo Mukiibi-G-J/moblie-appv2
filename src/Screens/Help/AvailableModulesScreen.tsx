@@ -259,7 +259,7 @@ const AvailableModulesScreen: React.FC = () => {
 
         {loading && !data ? (
           <View style={styles.centered}>
-            <ActivityIndicator color={COLORS.primary} size="large" />
+            <ActivityIndicator color={colors.accent} size="large" />
             <Text style={[styles.hint, {color: colors.textSecondary}]}>
               Loading modules…
             </Text>
@@ -283,7 +283,7 @@ const AvailableModulesScreen: React.FC = () => {
               <RefreshControl
                 refreshing={refreshing}
                 onRefresh={() => void load(true)}
-                tintColor={COLORS.primary}
+                tintColor={colors.accent}
               />
             }
             showsVerticalScrollIndicator={false}>

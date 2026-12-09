@@ -25,6 +25,7 @@ type Props = {
     textPrimary: string;
     textSecondary: string;
     border: string;
+    accent?: string;
   };
 };
 
@@ -59,7 +60,7 @@ export const CurrencyPickerModal: React.FC<Props> = ({
             Local currency
           </Text>
           <TouchableOpacity onPress={onClose} hitSlop={12}>
-            <Text style={[styles.close, {color: COLORS.primary}]}>Done</Text>
+            <Text style={[styles.close, {color: (colors.accent ?? COLORS.primary)}]}>Done</Text>
           </TouchableOpacity>
         </View>
         <TextInput
@@ -82,7 +83,7 @@ export const CurrencyPickerModal: React.FC<Props> = ({
           <ActivityIndicator
             style={styles.loader}
             size="large"
-            color={COLORS.primary}
+            color={(colors.accent ?? COLORS.primary)}
           />
         ) : (
           <FlatList

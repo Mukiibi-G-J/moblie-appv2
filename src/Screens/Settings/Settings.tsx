@@ -424,7 +424,7 @@ const Settings = () => {
                   }}
                   trailing={
                     downloadingCatalog ? (
-                      <ActivityIndicator color={COLORS.primary} />
+                      <ActivityIndicator color={colors.accent} />
                     ) : undefined
                   }
                 />

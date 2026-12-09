@@ -129,7 +129,7 @@ const LocalDatabase = () => {
 
       {loading ? (
         <View style={styles.centered}>
-          <ActivityIndicator color={COLORS.primary} size="large" />
+          <ActivityIndicator color={colors.accent} size="large" />
         </View>
       ) : error ? (
         <View style={styles.centered}>
@@ -155,7 +155,7 @@ const LocalDatabase = () => {
               onRefresh={() => {
                 void onRefresh();
               }}
-              tintColor={COLORS.primary}
+              tintColor={colors.accent}
             />
           }
           ListHeaderComponent={
@@ -249,13 +249,13 @@ const LocalDatabase = () => {
                 setPreviewError(null);
               }}
               hitSlop={12}>
-              <Text style={styles.closeText}>Close</Text>
+              <Text style={[styles.closeText, {color: colors.accent}]}>Close</Text>
             </TouchableOpacity>
           </View>
 
           {previewLoading ? (
             <View style={styles.centered}>
-              <ActivityIndicator color={COLORS.primary} size="large" />
+              <ActivityIndicator color={colors.accent} size="large" />
             </View>
           ) : previewError ? (
             <View style={styles.centered}>

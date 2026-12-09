@@ -181,7 +181,7 @@ const SearchPage = () => {
     if (isSearching) {
       return (
         <View style={styles.emptyContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.accent} />
           <Text style={[styles.emptyText, {color: colors.textSecondary}]}>
             Searching...
           </Text>
@@ -358,7 +358,7 @@ const SearchPage = () => {
                       </Text>
                     ) : null}
                   </View>
-                  <Text style={[styles.openHint, {color: COLORS.primary}]}>
+                  <Text style={[styles.openHint, {color: colors.accent}]}>
                     Open
                   </Text>
                 </TouchableOpacity>

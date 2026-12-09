@@ -127,7 +127,7 @@ const ExpenseListItem: React.FC<ExpenseListItemProps> = ({
         ]}
         onPress={canTap ? handlePress : undefined}>
         <View style={[styles.avatar, {backgroundColor: colors.backButtonBg}]}>
-          <Text style={styles.avatarText}>{initials}</Text>
+          <Text style={[styles.avatarText, {color: colors.accent}]}>{initials}</Text>
         </View>
 
         <View style={styles.content}>

@@ -271,7 +271,7 @@ const GeneralLedgerSetup: React.FC = () => {
           </Text>
         </View>
         {savingField === field ? (
-          <ActivityIndicator size="small" color={COLORS.primary} />
+          <ActivityIndicator size="small" color={colors.accent} />
         ) : (
           <Image
             source={icons.down_arrow as any}
@@ -306,7 +306,7 @@ const GeneralLedgerSetup: React.FC = () => {
           </Text>
         </View>
         {savingField === field ? (
-          <ActivityIndicator size="small" color={COLORS.primary} />
+          <ActivityIndicator size="small" color={colors.accent} />
         ) : (
           <Switch
             value={asBool(record[field])}
@@ -362,7 +362,7 @@ const GeneralLedgerSetup: React.FC = () => {
 
         {loading ? (
           <View style={styles.center}>
-            <ActivityIndicator size="large" color={COLORS.primary} />
+            <ActivityIndicator size="large" color={colors.accent} />
           </View>
         ) : loadError ? (
           <View style={styles.center}>
@@ -485,7 +485,7 @@ const GeneralLedgerSetup: React.FC = () => {
               {picker?.title}
             </Text>
             <TouchableOpacity onPress={() => setPicker(null)} hitSlop={12}>
-              <Text style={[styles.modalDone, {color: COLORS.primary}]}>
+              <Text style={[styles.modalDone, {color: colors.accent}]}>
                 Done
               </Text>
             </TouchableOpacity>
@@ -494,7 +494,7 @@ const GeneralLedgerSetup: React.FC = () => {
             <ActivityIndicator
               style={styles.modalSpinner}
               size="large"
-              color={COLORS.primary}
+              color={colors.accent}
             />
           ) : (
             <FlatList
@@ -515,7 +515,7 @@ const GeneralLedgerSetup: React.FC = () => {
                     <Text
                       style={[
                         styles.optionLabel,
-                        {color: selected ? COLORS.primary : colors.textPrimary},
+                        {color: selected ? colors.accent : colors.textPrimary},
                       ]}>
                       {item.caption || item.value || 'None'}
                     </Text>

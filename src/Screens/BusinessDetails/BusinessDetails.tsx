@@ -455,7 +455,7 @@ const BusinessDetails: React.FC = () => {
 
         {loading && !data ? (
           <View style={styles.centered}>
-            <ActivityIndicator size="large" color={COLORS.primary} />
+            <ActivityIndicator size="large" color={colors.accent} />
             <Text style={[styles.hint, {color: colors.textSecondary}]}>
               Loading…
             </Text>
@@ -484,7 +484,7 @@ const BusinessDetails: React.FC = () => {
                   refetch();
                   void refreshSubscriptionOverview();
                 }}
-                tintColor={COLORS.primary}
+                tintColor={colors.accent}
                 colors={[COLORS.primary]}
               />
             }>

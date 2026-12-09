@@ -152,7 +152,7 @@ const UnitOfMeasureFormModal: React.FC<UnitOfMeasureFormModalProps> = ({
             accessibilityLabel="Close">
             <Image
               source={icons.cross}
-              style={[styles.headerIcon, theme.headerIcon]}
+              style={[[styles.headerIcon, {tintColor: colors.accent}], theme.headerIcon]}
               resizeMode="contain"
             />
           </QuickIconPressable>

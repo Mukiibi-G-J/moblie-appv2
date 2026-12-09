@@ -32,7 +32,7 @@ const TabButton: React.FC<TabButtonProps> = ({
 }) => {
   const {colors, isDark} = useTheme();
   const activeBg = isDark ? 'rgba(255,255,255,0.08)' : '#E8EAED';
-  const accent = COLORS.primary;
+  const accent = colors.accent;
   return (
     <Pressable
       {...ICON_BUTTON_QUICK_PRESS}

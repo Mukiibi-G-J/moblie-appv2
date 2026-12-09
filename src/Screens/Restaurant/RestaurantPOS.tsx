@@ -1555,7 +1555,7 @@ export default function RestaurantPOS() {
                 style={[
                   styles.orderChip,
                   {
-                    borderColor: sel ? COLORS.primary : colors.border,
+                    borderColor: sel ? colors.accent : colors.border,
                     backgroundColor: sel
                       ? COLORS.primary + '22'
                       : colors.card,
@@ -1621,8 +1621,8 @@ export default function RestaurantPOS() {
               </View>
               <Pressable
                 onPress={() => onCloseOrder(activeOrder)}
-                style={[styles.closeOrderBtn, {borderColor: COLORS.primary}]}>
-                <Text style={[styles.closeOrderBtnTxt, {color: COLORS.primary}]}>
+                style={[styles.closeOrderBtn, {borderColor: colors.accent}]}>
+                <Text style={[styles.closeOrderBtnTxt, {color: colors.accent}]}>
                   Close order
                 </Text>
               </Pressable>
@@ -1722,7 +1722,7 @@ export default function RestaurantPOS() {
                       backgroundColor: active
                         ? COLORS.primary + '24'
                         : colors.card,
-                      borderColor: active ? COLORS.primary : colors.border,
+                      borderColor: active ? colors.accent : colors.border,
                     },
                   ]}>
                   <Text
@@ -1730,7 +1730,7 @@ export default function RestaurantPOS() {
                     style={{
                       ...FONTS.body4,
                       fontWeight: active ? '700' : '600',
-                      color: active ? COLORS.primary : colors.textSecondary,
+                      color: active ? colors.accent : colors.textSecondary,
                       maxWidth: 200,
                     }}>
                     {(m.name || m.code || `Menu ${m.id}`).trim()}
@@ -1746,7 +1746,7 @@ export default function RestaurantPOS() {
         ) : null}
         {menuLoading ? (
           <View style={styles.menuStatusPad}>
-            <ActivityIndicator color={COLORS.primary} />
+            <ActivityIndicator color={colors.accent} />
           </View>
         ) : menus.length === 0 ? (
           <View style={styles.menuStatusPad}>
@@ -1803,7 +1803,7 @@ export default function RestaurantPOS() {
                 </View>
                 <View style={styles.menuAddSlot}>
                   {addingItemId === mi.id ? (
-                    <ActivityIndicator color={COLORS.primary} />
+                    <ActivityIndicator color={colors.accent} />
                   ) : (
                     <View
                       style={[
@@ -1872,7 +1872,7 @@ export default function RestaurantPOS() {
         tablePickerPanel
       ) : tablesLoading ? (
         <View style={styles.centered}>
-          <ActivityIndicator color={COLORS.primary} />
+          <ActivityIndicator color={colors.accent} />
         </View>
       ) : (
         <View style={styles.sessionBody}>
@@ -1881,7 +1881,7 @@ export default function RestaurantPOS() {
               onPress={exitToPicker}
               style={[styles.changeTableBtn, {borderColor: colors.border}]}>
               <Text
-                style={{...FONTS.body4, fontWeight: '700', color: COLORS.primary}}>
+                style={{...FONTS.body4, fontWeight: '700', color: colors.accent}}>
                 Choose table
               </Text>
             </Pressable>
@@ -1895,14 +1895,14 @@ export default function RestaurantPOS() {
                     }
                   : {
                       backgroundColor: COLORS.primary + '15',
-                      borderColor: COLORS.primary + '44',
+                      borderColor: colors.accent + '44',
                     },
               ]}>
               <Text
                 style={[
                   styles.sessionBadgeText,
                   {
-                    color: isQuickSale ? '#065F46' : COLORS.primary,
+                    color: isQuickSale ? '#065F46' : colors.accent,
                   },
                 ]}>
                 {isQuickSale ? 'Quick sale' : selectedTable?.table_number || 'Table'}
@@ -1913,7 +1913,7 @@ export default function RestaurantPOS() {
           {selectedTable && posLoading ? (
             <View style={styles.sessionMainFill}>
               <View style={styles.centered}>
-                <ActivityIndicator color={COLORS.primary} />
+                <ActivityIndicator color={colors.accent} />
               </View>
             </View>
           ) : selectedTable || isQuickSale ? (

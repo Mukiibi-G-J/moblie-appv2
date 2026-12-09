@@ -172,7 +172,7 @@ const SalesHistoryListItem: React.FC<Props> = ({
       ]}
       onPress={onPress}>
       <View style={[styles.avatar, {backgroundColor: colors.backButtonBg}]}>
-        <Text style={styles.avatarText}>{initials}</Text>
+        <Text style={[styles.avatarText, {color: colors.accent}]}>{initials}</Text>
       </View>
 
       <View style={styles.content}>
@@ -225,7 +225,7 @@ const SalesHistoryListItem: React.FC<Props> = ({
           accessibilityRole="button"
           accessibilityLabel="Choose an action">
           {posting ? (
-            <ActivityIndicator color={COLORS.primary} size="small" />
+            <ActivityIndicator color={colors.accent} size="small" />
           ) : (
             <Image
               source={icons.menu1}

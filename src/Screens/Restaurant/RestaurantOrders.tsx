@@ -449,7 +449,7 @@ export default function RestaurantOrders() {
     <RestaurantScreenLayout title="Orders">
       {loading ? (
         <View style={styles.centered}>
-          <ActivityIndicator color={COLORS.primary} />
+          <ActivityIndicator color={colors.accent} />
         </View>
       ) : (
         <View style={styles.split}>
@@ -470,7 +470,7 @@ export default function RestaurantOrders() {
                       backgroundColor: sel
                         ? COLORS.primary + '22'
                         : colors.card,
-                      borderColor: sel ? COLORS.primary : colors.border,
+                      borderColor: sel ? colors.accent : colors.border,
                     },
                   ]}>
                   <Text
@@ -498,7 +498,7 @@ export default function RestaurantOrders() {
                 </Text>
               </View>
             ) : detailLoading ? (
-              <ActivityIndicator color={COLORS.primary} />
+              <ActivityIndicator color={colors.accent} />
             ) : detail ? (
               <>
                 <Text style={[styles.detailTitle, {color: colors.textPrimary}]}>
@@ -530,11 +530,11 @@ export default function RestaurantOrders() {
                     disabled={actionBusy}
                     style={[
                       styles.closeOrderBtn,
-                      {borderColor: COLORS.primary},
+                      {borderColor: colors.accent},
                       actionBusy && styles.btnDisabled,
                     ]}>
                     <Text
-                      style={[styles.closeOrderBtnText, {color: COLORS.primary}]}>
+                      style={[styles.closeOrderBtnText, {color: colors.accent}]}>
                       Close order…
                     </Text>
                   </Pressable>
@@ -555,13 +555,13 @@ export default function RestaurantOrders() {
                     onPress={onRecalculateTotal}
                     disabled={actionBusy}
                     style={[
-                      styles.secondaryBtn,
+                      [styles.secondaryBtn, {borderColor: colors.accent}],
                       actionBusy && styles.btnDisabled,
                     ]}>
                     <Text
                       style={[
                         styles.secondaryBtnText,
-                        {color: COLORS.primary},
+                        {color: colors.accent},
                       ]}>
                       Recalculate total
                     </Text>

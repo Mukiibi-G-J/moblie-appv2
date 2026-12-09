@@ -105,7 +105,7 @@ const UserManagement: React.FC = () => {
               onPress={item.onPress}>
               <Image
                 source={item.icon}
-                style={[styles.cardIcon, {tintColor: COLORS.primary}]}
+                style={[styles.cardIcon, {tintColor: colors.accent}]}
               />
               <View style={styles.cardBody}>
                 <Text style={[styles.cardTitle, {color: colors.textPrimary}]}>

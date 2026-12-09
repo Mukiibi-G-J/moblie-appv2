@@ -360,7 +360,7 @@ const PurchaseLineSpecificationsModal: React.FC<Props> = ({
               hitSlop={ICON_BUTTON_HIT_SLOP}
               accessibilityRole="button"
               accessibilityLabel="Done">
-              <Text style={[styles.closeText, {color: COLORS.primary}]}>Done</Text>
+              <Text style={[styles.closeText, {color: colors.accent}]}>Done</Text>
             </TouchableOpacity>
           </View>
           <Text style={[styles.subtitle, {color: colors.textSecondary}]}>
@@ -369,7 +369,7 @@ const PurchaseLineSpecificationsModal: React.FC<Props> = ({
 
           {loading ? (
             <View style={styles.centered}>
-              <ActivityIndicator color={COLORS.primary} size="large" />
+              <ActivityIndicator color={colors.accent} size="large" />
             </View>
           ) : (
             <ScrollView
@@ -441,7 +441,7 @@ const PurchaseLineSpecificationsModal: React.FC<Props> = ({
                     {!readOnly && s.id ? (
                       <View style={styles.specActions}>
                         <TouchableOpacity onPress={() => handleEdit(s)}>
-                          <Text style={styles.link}>Edit</Text>
+                          <Text style={[styles.link, {color: colors.accent}]}>Edit</Text>
                         </TouchableOpacity>
                         <TouchableOpacity onPress={() => handleDelete(s.id!)}>
                           <Text style={styles.dangerLink}>Delete</Text>

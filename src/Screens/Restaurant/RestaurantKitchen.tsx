@@ -176,12 +176,12 @@ export default function RestaurantKitchen() {
         <Pressable
           onPress={() => void load()}
           style={[styles.refreshBtn, {borderColor: colors.border}]}>
-          <Text style={{color: COLORS.primary, fontWeight: '600'}}>Refresh</Text>
+          <Text style={{color: colors.accent, fontWeight: '600'}}>Refresh</Text>
         </Pressable>
       </View>
       {loading && items.length === 0 ? (
         <View style={styles.centered}>
-          <ActivityIndicator color={COLORS.primary} />
+          <ActivityIndicator color={colors.accent} />
         </View>
       ) : (
         <ScrollView

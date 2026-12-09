@@ -6,8 +6,10 @@ import {
     StyleSheet
 } from 'react-native';
 import { COLORS, FONTS, SIZES } from '../constants';
+import {useTheme} from '../context/ThemeContext';
 
 const CustomSwitch = ({ label = "", onChange, value }) => {
+    const {colors} = useTheme();
     return (
         <TouchableWithoutFeedback
             onPress={() => onChange(!value)}
@@ -29,7 +31,7 @@ const CustomSwitch = ({ label = "", onChange, value }) => {
                 {label !== "" &&
                     <Text
                         style={{
-                            color: value ? COLORS.primary : COLORS.gray,
+                            color: value ? colors.accent : COLORS.gray,
                             marginLeft: SIZES.base,
                             ...FONTS.body4
                         }}

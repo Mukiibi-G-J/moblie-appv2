@@ -273,7 +273,7 @@ const Users: React.FC = () => {
               refreshing={refreshing}
               onRefresh={onRefresh}
               colors={[COLORS.primary]}
-              tintColor={COLORS.primary}
+              tintColor={colors.accent}
             />
           }
           onEndReached={() => {
@@ -291,7 +291,7 @@ const Users: React.FC = () => {
           ListFooterComponent={
             loading && users.length > 0 ? (
               <View style={styles.footerLoader}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={colors.accent} />
               </View>
             ) : null
           }

@@ -10,11 +10,13 @@ import {
 
 import TextButton from '../Components/TextButton';
 import { COLORS, constants, FONTS, images, SIZES } from '../constants';
+import {useTheme} from '../context/ThemeContext';
 
 const LARGE_SCREEN_BREAKPOINT = 600;
 const MAX_CONTENT_WIDTH = 900;
 
 const OnBoarding = ({navigation}: {navigation?: any}) => {
+  const {colors} = useTheme();
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
   const isLargeScreen = screenWidth >= LARGE_SCREEN_BREAKPOINT;
   const contentWidth = isLargeScreen
@@ -304,7 +306,7 @@ const OnBoarding = ({navigation}: {navigation?: any}) => {
                       style={{
                         ...FONTS.h1,
                         fontSize: titleSize,
-                        color: COLORS.primary,
+                        color: colors.accent,
                         marginBottom: 12,
                         fontWeight: '600',
                         textAlign: 'left',
@@ -368,7 +370,7 @@ const OnBoarding = ({navigation}: {navigation?: any}) => {
                   style={{
                     ...FONTS.h1,
                     fontSize: titleSize,
-                    color: COLORS.primary,
+                    color: colors.accent,
                     marginBottom: 8,
                     fontWeight: '600',
                     textAlign: 'center',

@@ -7,10 +7,12 @@ import {
 import { AppUpdateRequiredScreen } from './AppUpdateRequiredScreen';
 import { AppUpdateModal } from './AppUpdateModal';
 import { COLORS } from '../constants/theme';
+import {useTheme} from '../context/ThemeContext';
 
 type Props = { children: React.ReactNode };
 
 export function AppUpdateGate({ children }: Props) {
+  const {colors} = useTheme();
   const [phase, setPhase] = useState<AppUpdateStatus | null>(null);
   const [modalDismissed, setModalDismissed] = useState(false);
 
@@ -30,7 +32,7 @@ export function AppUpdateGate({ children }: Props) {
   if (phase === null) {
     return (
       <View style={styles.checking}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
+        <ActivityIndicator size="large" color={colors.accent} />
       </View>
     );
   }

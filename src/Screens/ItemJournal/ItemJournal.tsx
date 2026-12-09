@@ -421,7 +421,7 @@ const ItemJournalScreen = ({
     }
     return (
       <View style={styles.footerLoader}>
-        <ActivityIndicator size="small" color={COLORS.primary} />
+        <ActivityIndicator size="small" color={colors.accent} />
       </View>
     );
   };
@@ -500,7 +500,7 @@ const ItemJournalScreen = ({
               refreshing={refreshing}
               onRefresh={onRefresh}
               colors={[COLORS.primary]}
-              tintColor={COLORS.primary}
+              tintColor={colors.accent}
             />
           }
           onEndReached={handleLoadMore}

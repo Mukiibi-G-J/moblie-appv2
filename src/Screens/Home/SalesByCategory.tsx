@@ -11,6 +11,7 @@ import {
   fetchSalesByCategory,
   SalesCategoryStatement,
 } from '../../services/app.services';
+import {useTheme} from '../../context/ThemeContext';
 
 type PeriodId = 'this_month' | 'this_month_to_date' | 'this_year';
 
@@ -43,6 +44,7 @@ function rangeFor(period: PeriodId) {
 }
 
 export default function SalesByCategory() {
+  const {colors} = useTheme();
   const [period, setPeriod] = useState<PeriodId>('this_month');
   const [statement, setStatement] = useState<SalesCategoryStatement | null>(null);
   const [visible, setVisible] = useState(true);
@@ -119,7 +121,7 @@ export default function SalesByCategory() {
         </View>
 
         {loading ? (
-          <ActivityIndicator color={COLORS.primary} style={styles.loader} />
+          <ActivityIndicator color={colors.accent} style={styles.loader} />
         ) : error ? (
           <Text style={styles.empty}>{error}</Text>
         ) : !statement?.Rows?.length ? (

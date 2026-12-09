@@ -168,7 +168,7 @@ export default function SalesCategoryHomeReport({pageId, refreshKey = 0}: Props)
                   styles.chip,
                   {
                     backgroundColor: selected ? COLORS.primary : 'transparent',
-                    borderColor: selected ? COLORS.primary : colors.border,
+                    borderColor: selected ? colors.accent : colors.border,
                   },
                 ]}>
                 <Text
@@ -207,7 +207,7 @@ export default function SalesCategoryHomeReport({pageId, refreshKey = 0}: Props)
           </View>
         )}
         {loading ? (
-          <ActivityIndicator color={COLORS.primary} style={styles.loader} />
+          <ActivityIndicator color={colors.accent} style={styles.loader} />
         ) : rows.length === 0 ? (
           <Text style={[styles.empty, {color: colors.textSecondary}]}>
             No posted sales in this period.

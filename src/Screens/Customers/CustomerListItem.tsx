@@ -6,6 +6,7 @@ import {formatCurrencyCompact} from '../../utils/currency';
 import ChooseActionSheet, {
   type ChooseActionItem,
 } from '../../Components/ChooseActionSheet';
+import {useTheme} from '../../context/ThemeContext';
 
 const isProtectedGeneralCustomer = (customer: Customer) => {
   const normalizedName = customer.name?.trim().toLowerCase();
@@ -25,6 +26,7 @@ const CustomerListItem: React.FC<CustomerListItemProps> = ({
   onDelete,
   onBalancePress,
 }) => {
+  const {colors} = useTheme();
   const [actionsVisible, setActionsVisible] = useState(false);
   const isGeneralCustomer = isProtectedGeneralCustomer(customer);
   const initials =
@@ -77,7 +79,7 @@ const CustomerListItem: React.FC<CustomerListItemProps> = ({
         ]}
         onPress={onEdit && !isGeneralCustomer ? () => onEdit(customer) : undefined}>
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{initials}</Text>
+          <Text style={[styles.avatarText, {color: colors.accent}]}>{initials}</Text>
         </View>
 
         <View style={styles.content}>
@@ -113,7 +115,7 @@ const CustomerListItem: React.FC<CustomerListItemProps> = ({
             hitSlop={{top: 8, bottom: 8, left: 8, right: 8}}
             accessibilityRole="button"
             accessibilityLabel="Choose an action">
-            <Image source={icons.menu1} style={styles.actionIcon} resizeMode="contain" />
+            <Image source={icons.menu1} style={[styles.actionIcon, {tintColor: colors.accent}]} resizeMode="contain" />
           </Pressable>
         )}
       </Pressable>

@@ -326,7 +326,7 @@ const ReceiptLayout: React.FC = () => {
                     styles.chip,
                     {
                       backgroundColor: active ? COLORS.primary : colors.card,
-                      borderColor: active ? COLORS.primary : colors.border,
+                      borderColor: active ? colors.accent : colors.border,
                     },
                   ]}>
                   <Text
@@ -354,7 +354,7 @@ const ReceiptLayout: React.FC = () => {
                 opacity: printing || loading || sections.length === 0 ? 0.5 : 1,
               },
             ]}>
-            <Text style={[styles.testButtonText, {color: COLORS.primary}]}>
+            <Text style={[styles.testButtonText, {color: colors.accent}]}>
               {printing ? 'Printing' : 'Test print'}
             </Text>
           </TouchableOpacity>
@@ -367,7 +367,7 @@ const ReceiptLayout: React.FC = () => {
             <ActivityIndicator
               style={styles.spinner}
               size="large"
-              color={COLORS.primary}
+              color={colors.accent}
             />
           ) : templates.length === 0 ? (
             <Text style={[styles.hint, {color: colors.textSecondary}]}>
@@ -611,7 +611,7 @@ const ReceiptLayout: React.FC = () => {
                           style={styles.row}
                           onPress={() => addBlock(entry.id)}>
                           <Text
-                            style={[styles.rowTitle, {color: COLORS.primary}]}>
+                            style={[styles.rowTitle, {color: colors.accent}]}>
                             {entry.label}
                           </Text>
                         </TouchableOpacity>

@@ -204,7 +204,7 @@ const PurchaseCreation = () => {
       pickerText: {color: colors.textPrimary},
       dashedSelect: {
         backgroundColor: colors.inputBackground,
-        borderColor: COLORS.primary,
+        borderColor: colors.accent,
       },
       lineCard: {
         backgroundColor: colors.surface,
@@ -927,7 +927,7 @@ const PurchaseCreation = () => {
 
           {vendorsLoading ? (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="large" color={COLORS.primary} />
+              <ActivityIndicator size="large" color={colors.accent} />
             </View>
           ) : (
             <FlatList
@@ -1006,7 +1006,7 @@ const PurchaseCreation = () => {
 
           {itemsLoading ? (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="large" color={COLORS.primary} />
+              <ActivityIndicator size="large" color={colors.accent} />
             </View>
           ) : (
             <FlatList
@@ -1041,7 +1041,7 @@ const PurchaseCreation = () => {
                       {item.no || item.item_no}
                     </Text>
                   </View>
-                  <Text style={styles.itemListItemPrice}>
+                  <Text style={[styles.itemListItemPrice, {color: colors.accent}]}>
                     {getLocalCurrencyCode()}{' '}
                     {(item.unit_cost || item.unit_price || 0).toLocaleString()}
                   </Text>
@@ -1181,9 +1181,9 @@ const PurchaseCreation = () => {
           disabled={openingSpecs || !line.item_no}
           activeOpacity={0.7}>
           {openingSpecs ? (
-            <ActivityIndicator size="small" color={COLORS.primary} />
+            <ActivityIndicator size="small" color={colors.accent} />
           ) : (
-            <Text style={styles.specsButtonText}>
+            <Text style={[styles.specsButtonText, {color: colors.accent}]}>
               Item specifications / tracking
             </Text>
           )}
@@ -1193,7 +1193,7 @@ const PurchaseCreation = () => {
           <Text style={[styles.lineItemTotalLabel, t.mutedText]}>
             Line Total:
           </Text>
-          <Text style={styles.lineItemTotalValue}>
+          <Text style={[styles.lineItemTotalValue, {color: colors.accent}]}>
             {formatCurrencyCompact(previewQuantity * previewUnitCost)}
           </Text>
         </View>
@@ -1237,7 +1237,7 @@ const PurchaseCreation = () => {
               <Text style={[styles.invoiceNumberLabel, t.mutedText]}>
                 Invoice No:
               </Text>
-              <Text style={styles.invoiceNumber}>{purchase.invoice_no}</Text>
+              <Text style={[styles.invoiceNumber, {color: colors.accent}]}>{purchase.invoice_no}</Text>
             </View>
           )}
 
@@ -1266,10 +1266,10 @@ const PurchaseCreation = () => {
                 activeOpacity={0.7}>
                 <Image
                   source={icons.plus as ImageSourcePropType}
-                  style={styles.selectButtonIcon}
+                  style={[styles.selectButtonIcon, {tintColor: colors.accent}]}
                   resizeMode="contain"
                 />
-                <Text style={styles.selectButtonText}>Select vendor</Text>
+                <Text style={[styles.selectButtonText, {color: colors.accent}]}>Select vendor</Text>
               </TouchableOpacity>
             )}
           </View>
@@ -1444,7 +1444,7 @@ const PurchaseCreation = () => {
                       {uploadAttachmentBusy ? (
                         <ActivityIndicator
                           size="small"
-                          color={COLORS.primary}
+                          color={colors.accent}
                         />
                       ) : (
                         <>
@@ -1461,7 +1461,7 @@ const PurchaseCreation = () => {
                 </View>
                 {attachmentsLoading ? (
                   <ActivityIndicator
-                    color={COLORS.primary}
+                    color={colors.accent}
                     style={styles.attachmentsLoader}
                   />
                 ) : attachments.length === 0 ? (
@@ -1546,7 +1546,7 @@ const PurchaseCreation = () => {
                   <Text style={[styles.totalLabel, t.sectionTitle]}>
                     Total amount
                   </Text>
-                  <Text style={styles.totalValue}>
+                  <Text style={[styles.totalValue, {color: colors.accent}]}>
                     {formatCurrencyCompact(purchase.total_amount || 0)}
                   </Text>
                 </View>
@@ -1587,7 +1587,7 @@ const PurchaseCreation = () => {
 
           {isSaving && (
             <View style={styles.savingIndicator}>
-              <ActivityIndicator size="small" color={COLORS.primary} />
+              <ActivityIndicator size="small" color={colors.accent} />
               <Text style={[styles.savingText, t.mutedText]}>Saving...</Text>
             </View>
           )}

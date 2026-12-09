@@ -26,8 +26,10 @@ import {
   setTenantOnLogin,
 } from '../../utils/tenant';
 import CustomAlert from '../../Components/CustomAlert';
+import {useTheme} from '../../context/ThemeContext';
 
 const SignIn = ({ navigation }: { navigation: any }) => {
+  const {colors} = useTheme();
   const context = useAppContext();
   const { login } = context as AppContextType;
   const [email, setEmail] = useState('');
@@ -279,7 +281,7 @@ const SignIn = ({ navigation }: { navigation: any }) => {
             {loading && (
               <ActivityIndicator
                 size="large"
-                color={COLORS.primary}
+                color={colors.accent}
                 style={{ marginTop: SIZES.radius }}
               />
             )}
@@ -301,7 +303,7 @@ const SignIn = ({ navigation }: { navigation: any }) => {
               <TextButton
                 label="Forgot Password?"
                 buttonContainerStyle={{ backgroundColor: null }}
-                labelStyle={{ color: COLORS.primary, ...FONTS.body4 }}
+                labelStyle={{ color: colors.accent, ...FONTS.body4 }}
                 onPress={() => navigation.navigate('ForgotPassword')}
                 disabled={false}
               />
@@ -338,7 +340,7 @@ const SignIn = ({ navigation }: { navigation: any }) => {
                 disabled={loading}
                 label="Sign Up"
                 buttonContainerStyle={{ backgroundColor: null }}
-                labelStyle={{ color: COLORS.primary, ...FONTS.h3 }}
+                labelStyle={{ color: colors.accent, ...FONTS.h3 }}
                 onPress={() => navigation.navigate('SignUp')}
               />
             </View>

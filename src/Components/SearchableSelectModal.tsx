@@ -110,7 +110,7 @@ export function SearchableSelectModal({
               accessibilityLabel="Close">
               <Image
                 source={icons.cross}
-                style={[styles.closeIcon, theme.closeIcon]}
+                style={[[styles.closeIcon, {tintColor: colors.accent}], theme.closeIcon]}
                 resizeMode="contain"
               />
             </TouchableOpacity>

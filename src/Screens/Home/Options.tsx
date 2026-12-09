@@ -116,7 +116,7 @@ const Options = ({lowStockCount = 0, wide}: OptionsProps) => {
   };
 
   const cardNodes = cards.map(card => {
-    const accent = card.tone === 'warning' ? COLORS.warning : COLORS.primary;
+    const accent = card.tone === 'warning' ? COLORS.warning : colors.accent;
     return (
       <View
         key={card.key}

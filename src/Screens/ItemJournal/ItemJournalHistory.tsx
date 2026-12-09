@@ -273,7 +273,7 @@ const ItemJournalHistory = () => {
               refreshing={refreshing}
               onRefresh={onRefresh}
               colors={[COLORS.primary]}
-              tintColor={COLORS.primary}
+              tintColor={colors.accent}
             />
           }
           onEndReached={handleLoadMore}
@@ -281,7 +281,7 @@ const ItemJournalHistory = () => {
           ListFooterComponent={
             loading && page > 1 ? (
               <View style={styles.footerLoader}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={colors.accent} />
               </View>
             ) : null
           }

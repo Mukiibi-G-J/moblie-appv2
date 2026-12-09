@@ -7,6 +7,7 @@ import {
 
 import { FONTS, COLORS, icons, SIZES } from "../constants"
 import IconButton from './IconButton';
+import {useTheme} from '../context/ThemeContext';
 
 const StepperInput = ({
     containerStyle,
@@ -14,6 +15,7 @@ const StepperInput = ({
     onAdd,
     onMinus,
 }) => {
+    const {colors} = useTheme();
     return (
         <View
             style={{
@@ -35,7 +37,7 @@ const StepperInput = ({
                 iconStyle={{
                     height: 25,
                     width: 25,
-                    tintColor: value > 1 ? COLORS.primary : COLORS.gray,
+                    tintColor: value > 1 ? colors.accent : COLORS.gray,
                 }}
                 onPress={onMinus}
             />
@@ -62,7 +64,7 @@ const StepperInput = ({
                 iconStyle={{
                     height: 25,
                     width: 25,
-                    tintColor: COLORS.primary,
+                    tintColor: colors.accent,
                 }}
                 onPress={onAdd}
             />

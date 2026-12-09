@@ -273,7 +273,7 @@ const Suppliers: React.FC = () => {
     if (!isFetchingNextPage) return null;
     return (
       <View style={styles.footerLoader}>
-        <ActivityIndicator size="small" color={COLORS.primary} />
+        <ActivityIndicator size="small" color={colors.accent} />
       </View>
     );
   };
@@ -438,7 +438,7 @@ const Suppliers: React.FC = () => {
               refreshing={refreshing}
               onRefresh={onRefresh}
               colors={[COLORS.primary]}
-              tintColor={COLORS.primary}
+              tintColor={colors.accent}
             />
           }
           contentContainerStyle={
@@ -585,7 +585,7 @@ const Suppliers: React.FC = () => {
                   borderColor: colors.border,
                 },
               ]}>
-              <Text style={styles.ledgerSummaryLabel}>Outstanding balance</Text>
+              <Text style={[styles.ledgerSummaryLabel, {color: colors.accent}]}>Outstanding balance</Text>
               <Text style={styles.ledgerSummaryValue}>
                 {getLocalCurrencyCode()}{' '}
                 {(parseFloat(selectedLedgerVendor?.balance || '0') || 0)
