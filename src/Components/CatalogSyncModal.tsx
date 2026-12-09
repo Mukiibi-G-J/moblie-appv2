@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import {COLORS, FONTS} from '../constants';
+import {useDarkColor, useThemedStyles} from '../theme/themedStyles';
 
 type CatalogSyncModalProps = {
   visible: boolean;
@@ -19,6 +20,8 @@ export function CatalogSyncModal({
   message,
   progress,
 }: CatalogSyncModalProps) {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const [displayMessage, setDisplayMessage] = useState(message);
 
   useEffect(() => {
@@ -29,7 +32,7 @@ export function CatalogSyncModal({
     <Modal visible={visible} transparent animationType="fade">
       <View style={styles.overlay}>
         <View style={styles.card}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={dc(COLORS.primary, 'accent')} />
           <Text style={styles.title}>Preparing offline POS</Text>
           <Text style={styles.message}>{displayMessage}</Text>
           {typeof progress === 'number' ? (
@@ -41,7 +44,7 @@ export function CatalogSyncModal({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.45)',

@@ -20,11 +20,14 @@ import {
   PaginatedBankAccountLedgerResponse,
 } from '../../@types/bankAccount';
 import {BankAccountServices} from '../../services/BankAccountServices';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 const formatAmount = (amt?: number) =>
   formatCurrencyCompact(amt);
 
 const BankAccountLedger: React.FC = () => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const {canRead} = usePermissions();
   const PAGE_NAME = PAGE_NAMES.BANK_ACCOUNT_LEDGER_ENTRIES;
 
@@ -162,19 +165,19 @@ const BankAccountLedger: React.FC = () => {
       <View style={styles.searchContainer}>
         <TextInput
           placeholder="Search ledger entries..."
-          placeholderTextColor={COLORS.gray}
+          placeholderTextColor={dc(COLORS.gray, 'placeholder')}
           value={searchQuery}
           onChangeText={setSearchQuery}
           style={styles.searchInput}
         />
         {searchLoading && (
-          <ActivityIndicator size="small" color={COLORS.primary} />
+          <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
         )}
       </View>
       <View style={styles.filterRow}>
         <TextInput
           placeholder="Bank Account No (optional)"
-          placeholderTextColor={COLORS.gray}
+          placeholderTextColor={dc(COLORS.gray, 'placeholder')}
           value={bankAccountNo}
           onChangeText={setBankAccountNo}
           style={[styles.searchInput, {marginTop: SIZES.base}]}
@@ -190,7 +193,7 @@ const BankAccountLedger: React.FC = () => {
       {renderHeader()}
       {loading && page === 1 ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={dc(COLORS.primary, 'accent')} />
           <Text style={styles.loadingText}>Loading ledger entries...</Text>
         </View>
       ) : (
@@ -214,7 +217,7 @@ const BankAccountLedger: React.FC = () => {
           ListFooterComponent={
             loading && page > 1 ? (
               <View style={styles.footerLoader}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
               </View>
             ) : null
           }
@@ -224,7 +227,7 @@ const BankAccountLedger: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {flex: 1, backgroundColor: COLORS.white},
   header: {
     padding: SIZES.padding,

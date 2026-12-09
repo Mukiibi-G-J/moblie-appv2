@@ -18,6 +18,7 @@ import {COLORS, FONTS, SIZES, ICON_BUTTON_HIT_SLOP} from '../../constants';
 import {Loan, BankAccount} from '../../@types/loans';
 import {LoanServices} from '../../services/LoanServices';
 import Toast from 'react-native-toast-message';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 type Props = {
   visible: boolean;
@@ -38,6 +39,8 @@ const LoanFormModal: React.FC<Props> = ({
   canCreate,
   canEdit,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const isEdit = !!loan;
   const [loanAmountInput, setLoanAmountInput] = useState<string>('');
   const [bankAccounts, setBankAccounts] = useState<BankAccount[]>([]);
@@ -216,7 +219,7 @@ const LoanFormModal: React.FC<Props> = ({
         value={value}
         onChangeText={onChange}
         style={[styles.input, !editable && styles.inputDisabled]}
-        placeholderTextColor={COLORS.gray}
+        placeholderTextColor={dc(COLORS.gray, 'placeholder')}
         keyboardType={keyboardType}
         editable={editable}
       />
@@ -261,7 +264,7 @@ const LoanFormModal: React.FC<Props> = ({
                   onValueChange={value =>
                     setForm(prev => ({...prev, loan_type: value || ''}))
                   }
-                  dropdownIconColor={COLORS.gray}
+                  dropdownIconColor={dc(COLORS.gray, 'iconMuted')}
                   style={styles.picker}>
                   {loanTypes.map(option => (
                     <Picker.Item
@@ -371,7 +374,7 @@ const LoanFormModal: React.FC<Props> = ({
                         bank_account: value ? value : null,
                       }))
                     }
-                    dropdownIconColor={COLORS.gray}
+                    dropdownIconColor={dc(COLORS.gray, 'iconMuted')}
                     style={styles.picker}>
                     <Picker.Item label="Select bank account" value="" />
                     {bankAccounts.map(acc => (
@@ -390,7 +393,7 @@ const LoanFormModal: React.FC<Props> = ({
                 {bankAccountsLoading && (
                   <ActivityIndicator
                     size="small"
-                    color={COLORS.primary}
+                    color={dc(COLORS.primary, 'accent')}
                     style={{marginTop: 4}}
                   />
                 )}
@@ -446,7 +449,7 @@ const LoanFormModal: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',

@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { COLORS, FONTS, SIZES } from '../constants/theme';
+import {useThemedStyles} from '../theme/themedStyles';
 
 type Props = {
   latestVersion: string;
@@ -30,6 +31,7 @@ export function AppUpdateModal({
   gracePeriodEndsAt,
   onDismiss,
 }: Props) {
+  const styles = useThemedStyles(baseStyles);
   const days = useMemo(() => daysRemaining(gracePeriodEndsAt), [
     gracePeriodEndsAt,
   ]);
@@ -94,7 +96,7 @@ export function AppUpdateModal({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.55)',

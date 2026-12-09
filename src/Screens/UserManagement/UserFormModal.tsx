@@ -26,6 +26,7 @@ import {UserManagementService} from '../../services/UserManagementService';
 import {UserGroupService} from '../../services/UserGroupService';
 import {BranchListRow, fetchCompanyBranches} from '../../services/branchProfile.service';
 import {useAuth} from '../../context/Store';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 interface UserFormModalProps {
   visible: boolean;
@@ -58,6 +59,8 @@ function PinDigitInput({
   editable: boolean;
   maxLength: number;
 }) {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const valueRef = useRef(value);
   valueRef.current = value;
 
@@ -66,7 +69,7 @@ function PinDigitInput({
       style={styles.pinInput}
       underlineColorAndroid="transparent"
       selectionColor={COLORS.transparentPrimary2}
-      cursorColor={COLORS.primary}
+      cursorColor={dc(COLORS.primary, 'accent')}
       value={value}
       onChangeText={text => {
         const current = valueRef.current;
@@ -85,7 +88,7 @@ function PinDigitInput({
       keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
       secureTextEntry
       placeholder={placeholder}
-      placeholderTextColor={COLORS.gray2}
+      placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
       editable={editable}
       selectTextOnFocus={false}
       contextMenuHidden
@@ -119,6 +122,8 @@ const UserFormModal: React.FC<UserFormModalProps> = ({
   canCreate,
   canEdit,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const topInset = useScreenTopInset();
   const insets = useSafeAreaInsets();
   const {auth} = useAuth();
@@ -616,7 +621,7 @@ const UserFormModal: React.FC<UserFormModalProps> = ({
                     placeholder={
                       isEditMode ? 'Leave blank to keep the current password' : 'At least 8 characters'
                     }
-                    placeholderTextColor={COLORS.gray2}
+                    placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                   />
                   <TouchableOpacity
                     style={styles.eyeBtn}
@@ -843,7 +848,7 @@ const UserFormModal: React.FC<UserFormModalProps> = ({
             value={groupQuery}
             onChangeText={setGroupQuery}
             placeholder="Search by name or code"
-            placeholderTextColor={COLORS.gray2}
+            placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
             autoCapitalize="none"
             autoCorrect={false}
           />
@@ -913,19 +918,23 @@ const Field = ({
   onChangeText: (v: string) => void;
   error?: string;
   [key: string]: any;
-}) => (
+}) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
+  return (
   <View style={styles.fieldGroup}>
     <Text style={styles.label}>{label}</Text>
     <TextInput
       style={[styles.input, error ? styles.inputError : null]}
       value={value}
       onChangeText={onChangeText}
-      placeholderTextColor={COLORS.gray2}
+      placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
       {...rest}
     />
     {error ? <Text style={styles.errorText}>{error}</Text> : null}
   </View>
-);
+  );
+};
 
 const ToggleRow = ({
   label,
@@ -937,7 +946,9 @@ const ToggleRow = ({
   hint?: string;
   value: boolean;
   onValueChange: (v: boolean) => void;
-}) => (
+}) => {
+  const styles = useThemedStyles(baseStyles);
+  return (
   <View style={styles.toggleRow}>
     <View style={styles.toggleCopy}>
       <Text style={styles.toggleLabel}>{label}</Text>
@@ -950,9 +961,10 @@ const ToggleRow = ({
       thumbColor={COLORS.white}
     />
   </View>
-);
+  );
+};
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   pageRoot: {flex: 1, backgroundColor: COLORS.white},
   pageHeader: {
     flexDirection: 'row',

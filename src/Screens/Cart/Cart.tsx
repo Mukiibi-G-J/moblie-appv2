@@ -148,6 +148,7 @@ import {
   linesFromCartItems,
   publishCustomerDisplay,
 } from '../../services/customerDisplay';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 // import {SaleResult} from '../../services/SalesService';
 // PrinterTestButton import removed - keeping test code in PrintService
 
@@ -189,6 +190,8 @@ const Cart = ({
   /** False while Make Sale stays mounted under another tab. */
   isTabActive?: boolean;
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const [myCartList, setMyCartList] = React.useState(dummyData.myCart);
   const [searchQuery, setSearchQuery] = useState('');
   const [modalItems] = useState < CartItem[] > ([]);
@@ -2691,7 +2694,7 @@ const Cart = ({
                           keyboardType="decimal-pad"
                           selectTextOnFocus
                           placeholder="0"
-                          placeholderTextColor={COLORS.gray}
+                          placeholderTextColor={dc(COLORS.gray, 'placeholder')}
                           accessibilityLabel="Unit price"
                         />
                       </View>
@@ -2751,7 +2754,7 @@ const Cart = ({
                           selectTextOnFocus
                           editable={canModifySale}
                           placeholder="0.5"
-                          placeholderTextColor={COLORS.gray}
+                          placeholderTextColor={dc(COLORS.gray, 'placeholder')}
                           accessibilityLabel="Quantity"
                         />
                       </View>
@@ -3497,7 +3500,7 @@ const Cart = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   embeddedScannerSection: {
     marginHorizontal: SIZES.padding,
     marginBottom: SIZES.base,

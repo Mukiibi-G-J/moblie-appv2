@@ -9,8 +9,11 @@ import {
 } from 'react-native';
 import {useTenantContext} from '../context/TenantContext';
 import {COLORS, FONTS} from '../constants';
+import {useDarkColor, useThemedStyles} from '../theme/themedStyles';
 
 export const TenantSettings = () => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const {currentTenant, isLoading, error, changeTenant, retryConnection} =
     useTenantContext();
   const [newTenant, setNewTenant] = useState('');
@@ -45,7 +48,7 @@ export const TenantSettings = () => {
           value={newTenant}
           onChangeText={setNewTenant}
           placeholder="Enter new tenant name"
-          placeholderTextColor={COLORS.gray}
+          placeholderTextColor={dc(COLORS.gray, 'placeholder')}
           autoCapitalize="none"
           autoCorrect={false}
         />
@@ -75,7 +78,7 @@ export const TenantSettings = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {
     padding: 16,
     backgroundColor: COLORS.white,

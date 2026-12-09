@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import {useNetworkGet} from '../hooks/useNetwork';
 import {COLORS, FONTS} from '../constants';
+import {useDarkColor, useThemedStyles} from '../theme/themedStyles';
 
 interface Item {
   id: number;
@@ -17,6 +18,8 @@ interface Item {
 }
 
 export const NetworkAwareComponent = () => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const {
     data: items,
     isLoading,
@@ -34,7 +37,7 @@ export const NetworkAwareComponent = () => {
   if (isLoading) {
     return (
       <View style={styles.container}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
+        <ActivityIndicator size="large" color={dc(COLORS.primary, 'accent')} />
         <Text style={styles.text}>Loading items...</Text>
       </View>
     );
@@ -90,7 +93,7 @@ export const NetworkAwareComponent = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 16,

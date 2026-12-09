@@ -27,6 +27,7 @@ import {useScreenTopInset} from '../../hooks/useScreenTopInset';
 import {CustomerServices} from '../../services/CustomerServices';
 import Toast from 'react-native-toast-message';
 import Contacts from 'react-native-contacts';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 type DeviceContact = {
   recordID: string;
@@ -135,6 +136,8 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
   canCreate,
   canEdit,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const topInset = useScreenTopInset();
 
   const [formData, setFormData] = useState<CustomerFormValues>(emptyCustomerForm);
@@ -637,7 +640,7 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
                 onChangeText={text => writeForm({name: text})}
                 onBlur={() => autoSaveField('name', formDataRef.current.name)}
                 placeholder="Customer name"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 editable={!isGeneralCustomer && canWrite}
               />
               {errors.name ? <Text style={styles.errorText}>{errors.name}</Text> : null}
@@ -653,7 +656,7 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
                   autoSaveField('contact', formDataRef.current.contact || '')
                 }
                 placeholder="Contact person"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 editable={!isGeneralCustomer && canWrite}
               />
             </View>
@@ -671,7 +674,7 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
                   )
                 }
                 placeholder="+256700000000"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 keyboardType="phone-pad"
                 editable={!isGeneralCustomer && canWrite}
               />
@@ -696,7 +699,7 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
                   autoSaveField('address', formDataRef.current.address || '')
                 }
                 placeholder="Street address"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 multiline
                 numberOfLines={3}
                 editable={!isGeneralCustomer && canWrite}
@@ -713,7 +716,7 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
                   autoSaveField('city', formDataRef.current.city || '')
                 }
                 placeholder="City"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 editable={!isGeneralCustomer && canWrite}
               />
             </View>
@@ -798,7 +801,7 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
               <TextInput
                 style={styles.contactsSearchInput}
                 placeholder=""
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 value={contactSearchQuery}
                 onChangeText={setContactSearchQuery}
                 autoFocus={true}
@@ -840,7 +843,7 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   pageRoot: {
     flex: 1,
     backgroundColor: COLORS.white,

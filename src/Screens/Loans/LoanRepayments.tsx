@@ -25,6 +25,7 @@ import {
 } from '../../@types/loans';
 import {LoanServices} from '../../services/LoanServices';
 import LoanRepaymentFormModal from './LoanRepaymentFormModal';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 const STATUS_FILTERS: (RepaymentStatus | 'All')[] = ['Open', 'Posted', 'Cancelled', 'All'];
 
@@ -32,6 +33,8 @@ const formatAmount = (amount?: number) =>
   formatCurrencyCompact(amount);
 
 const LoanRepayments: React.FC = () => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const {canRead, canCreate, canEdit, canDelete} = usePermissions();
   const PAGE_NAME = PAGE_NAMES.LOAN_REPAYMENT;
   const [repayments, setRepayments] = useState<LoanRepayment[]>([]);
@@ -313,13 +316,13 @@ const LoanRepayments: React.FC = () => {
       <View style={styles.searchContainer}>
         <TextInput
           placeholder="Search repayments..."
-          placeholderTextColor={COLORS.gray}
+          placeholderTextColor={dc(COLORS.gray, 'placeholder')}
           value={searchQuery}
           onChangeText={setSearchQuery}
           style={styles.searchInput}
         />
         {searchLoading && (
-          <ActivityIndicator size="small" color={COLORS.primary} />
+          <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
         )}
       </View>
       <View style={styles.filterRow}>
@@ -351,7 +354,7 @@ const LoanRepayments: React.FC = () => {
         <Text style={styles.cardLabel}>Loan filter (id)</Text>
         <TextInput
           placeholder="Loan id (optional)"
-          placeholderTextColor={COLORS.gray}
+          placeholderTextColor={dc(COLORS.gray, 'placeholder')}
           value={loanFilter ? loanFilter.toString() : ''}
           onChangeText={text =>
             setLoanFilter(text ? parseInt(text, 10) : null)
@@ -369,7 +372,7 @@ const LoanRepayments: React.FC = () => {
       {renderHeader()}
       {loading && page === 1 ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={dc(COLORS.primary, 'accent')} />
           <Text style={styles.loadingText}>Loading repayments...</Text>
         </View>
       ) : (
@@ -400,7 +403,7 @@ const LoanRepayments: React.FC = () => {
           ListFooterComponent={
             loading && page > 1 ? (
               <View style={styles.footerLoader}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
               </View>
             ) : null
           }
@@ -427,7 +430,7 @@ const LoanRepayments: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {flex: 1, backgroundColor: COLORS.white},
   header: {
     padding: SIZES.padding,

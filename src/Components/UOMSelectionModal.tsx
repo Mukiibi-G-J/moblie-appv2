@@ -20,6 +20,7 @@ import {QuickIconPressable} from './QuickIconPressable';
 import type {ItemUnitOfMeasure} from '../services/app.services';
 import {formatCurrencyCompact} from '../utils/currency';
 import {displayPriceForUom} from '../utils/posUom';
+import {useDarkColor, useThemedStyles} from '../theme/themedStyles';
 
 type Props = {
   visible: boolean;
@@ -49,6 +50,8 @@ const UOMSelectionModal: React.FC<Props> = ({
   onSelect,
   embedded = false,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const sheetBody = (
     <>
       <View style={styles.header}>
@@ -69,7 +72,7 @@ const UOMSelectionModal: React.FC<Props> = ({
 
       {loading ? (
         <View style={styles.centered}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={dc(COLORS.primary, 'accent')} />
           <Text style={styles.loadingText}>Loading units…</Text>
         </View>
       ) : options.length === 0 ? (
@@ -161,7 +164,7 @@ const UOMSelectionModal: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   embeddedRoot: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 820,

@@ -49,6 +49,7 @@ import {
   parseLocalISODate,
   type ExpenseDateFilter,
 } from '../../utils/localDate';
+import {useThemedStyles} from '../../theme/themedStyles';
 
 type DateFilter = Exclude<ExpenseDateFilter, 'custom'>;
 
@@ -64,6 +65,7 @@ const DATE_FILTERS: { id: DateFilter; label: string }[] = [
 const DEFAULT_DATE_FILTER: DateFilter = 'alltime';
 
 const Expenses = () => {
+  const styles = useThemedStyles(baseStyles);
   const navigation = useNavigation < any > ();
   const insets = useSafeAreaInsets();
   const { canRead, canCreate, canEdit, canDelete } = usePermissions();
@@ -927,7 +929,7 @@ const Expenses = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.white,

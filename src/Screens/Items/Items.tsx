@@ -74,6 +74,7 @@ import { useAppContext, useTabContext } from '../../context/Store';
 import Toast from 'react-native-toast-message';
 import {appToastConfig} from '../../Components/AppToast';
 import {getApiErrorMessage} from '../../utils/apiError';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 // CameraRoll import removed - using native gallery picker instead
 
 export type Item = ItemRow;
@@ -137,6 +138,8 @@ const EditItemModal = ({
   defaultCreateType?: 'Inventory' | 'Service' | 'Non-Inventory';
   allowInventoryType?: boolean;
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const navigation = useNavigation();
   const route = useRoute<any>();
   const insets = useSafeAreaInsets();
@@ -2314,7 +2317,7 @@ const EditItemModal = ({
                           Enter a name to save the item, then upload it to EFRIS.
                         </Text>
                       ) : efrisLoading ? (
-                        <ActivityIndicator size="small" color={COLORS.primary} />
+                        <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
                       ) : (
                         <>
                           {([
@@ -2923,6 +2926,7 @@ const ItemListCard = React.memo(function ItemListCard({
   stockFilter: ItemStockFilter;
   onPress: (item: Item) => void;
 }) {
+  const styles = useThemedStyles(baseStyles);
   const initials = itemListInitials(item?.item_name);
   const showStock =
     stockFilter !== 'all' &&
@@ -3012,6 +3016,8 @@ const ItemListCard = React.memo(function ItemListCard({
 });
 
 const Items = () => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const navigation = useNavigation();
   const route = useRoute<any>();
   const { colors } = useTheme();
@@ -3662,7 +3668,7 @@ const Items = () => {
                 <View style={styles.pickerContainer}>
                   {categoriesLoading ? (
                     <View style={styles.categoryLoadingContainer}>
-                      <ActivityIndicator size="small" color={COLORS.primary} />
+                      <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
                       <Text style={styles.categoryLoadingText}>
                         Loading categories...
                       </Text>
@@ -3762,7 +3768,7 @@ const Items = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {
     flex: 1,
   },

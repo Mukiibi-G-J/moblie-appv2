@@ -40,6 +40,7 @@ import {
   toDateOnly,
 } from '../../utils/localDate';
 import {isUnpaidPaymentMethod, pickDefaultCashPaymentMethod} from '../../utils/paymentMethodDefaults';
+import {useThemedStyles} from '../../theme/themedStyles';
 
 const coercePositiveId = (value: unknown): number | null => {
   if (value == null || value === '' || value === false) {
@@ -203,6 +204,7 @@ const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
   canDelete: _canDelete,
   canPost,
 }) => {
+  const styles = useThemedStyles(baseStyles);
   const {colors} = useTheme();
   const topInset = useScreenTopInset();
   const expTheme = useMemo(
@@ -1242,7 +1244,7 @@ const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   pageRoot: {
     flex: 1,
     backgroundColor: COLORS.white,

@@ -23,6 +23,7 @@ import {UserSetupService} from '../../services/UserSetupService';
 import {normalizeSalesUiMode, type SalesUiMode} from '../../utils/salesUiMode';
 import {UserManagementService} from '../../services/UserManagementService';
 import {User} from '../../@types/userManagement';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 interface UserSetupFormModalProps {
   visible: boolean;
@@ -102,6 +103,8 @@ const UserSetupFormModal: React.FC<UserSetupFormModalProps> = ({
   canCreate,
   canEdit,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const topInset = useScreenTopInset();
   const insets = useSafeAreaInsets();
   const isEditMode = !!setup;
@@ -376,7 +379,7 @@ const UserSetupFormModal: React.FC<UserSetupFormModalProps> = ({
                   onChangeText={setNotes}
                   multiline
                   placeholder="Optional notes"
-                  placeholderTextColor={COLORS.gray2}
+                  placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 />
               </View>
             </View>
@@ -416,7 +419,9 @@ const ToggleRow = ({
   hint?: string;
   value: boolean;
   onValueChange: (v: boolean) => void;
-}) => (
+}) => {
+  const styles = useThemedStyles(baseStyles);
+  return (
   <View style={styles.toggleRow}>
     <View style={styles.toggleCopy}>
       <Text style={styles.toggleLabel}>{label}</Text>
@@ -429,9 +434,10 @@ const ToggleRow = ({
       thumbColor={COLORS.white}
     />
   </View>
-);
+  );
+};
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   pageRoot: {flex: 1, backgroundColor: COLORS.white},
   pageHeader: {
     flexDirection: 'row',

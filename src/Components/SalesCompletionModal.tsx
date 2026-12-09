@@ -71,6 +71,7 @@ import {
   constrainedWidthStyle,
   SHEET_MAX_WIDTH,
 } from '../utils/layout';
+import {useDarkColor, useThemedStyles} from '../theme/themedStyles';
 
 interface SalesCompletionModalProps {
   isVisible: boolean;
@@ -95,6 +96,8 @@ const SalesCompletionModal: React.FC<SalesCompletionModalProps> = ({
   documentDate,
   initialSelectedCustomer,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const {colors, isDark} = useTheme();
   const insets = useSafeAreaInsets();
   const {width: windowWidth, height: windowHeight} = useWindowDimensions();
@@ -120,7 +123,7 @@ const SalesCompletionModal: React.FC<SalesCompletionModalProps> = ({
         backgroundColor: colors.inputBackground,
       },
       dropdownOpen: {
-        borderColor: COLORS.primary,
+        borderColor: colors.accent,
       },
       dropdownText: {color: colors.textPrimary},
       dropdownPlaceholder: {color: colors.textSecondary},
@@ -135,7 +138,7 @@ const SalesCompletionModal: React.FC<SalesCompletionModalProps> = ({
           : COLORS.transparentPrimary2,
       },
       dropdownOptionText: {color: colors.textPrimary},
-      dropdownOptionTextSel: {color: COLORS.primary},
+      dropdownOptionTextSel: {color: colors.accent},
       dropdownChevron: {tintColor: colors.iconMuted},
       noPayText: {color: colors.textSecondary},
       customerCard: {
@@ -884,7 +887,7 @@ const SalesCompletionModal: React.FC<SalesCompletionModalProps> = ({
                 Payment Type
               </Text>
               {loadingPaymentMethods ? (
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
               ) : paymentMethods.length === 0 ? (
                 <Text style={[styles.noPaymentMethodsText, st.noPayText]}>
                   No payment methods available.
@@ -1190,7 +1193,7 @@ const SalesCompletionModal: React.FC<SalesCompletionModalProps> = ({
             </View>
             {loadingSaleCustomers ? (
               <View style={styles.customerPickerState}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
                 <Text style={[styles.customerPickerStateText, st.customerCode]}>
                   Loading customers...
                 </Text>
@@ -1243,7 +1246,7 @@ const SalesCompletionModal: React.FC<SalesCompletionModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   modal: {
     margin: 0,
     justifyContent: 'flex-end',

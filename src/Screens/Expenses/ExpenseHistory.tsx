@@ -50,6 +50,7 @@ import {
   parseLocalISODate,
   type ExpenseDateFilter,
 } from '../../utils/localDate';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 type DateFilter = ExpenseDateFilter;
 const DATE_FILTERS: {id: Exclude<DateFilter, 'custom'>; label: string}[] = [
@@ -64,6 +65,8 @@ const DATE_FILTERS: {id: Exclude<DateFilter, 'custom'>; label: string}[] = [
 const STATUS_OPTIONS = ['Posted', 'Reversed', 'All'] as const;
 
 const ExpenseHistory = () => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const {canRead, canEdit} = usePermissions();
@@ -681,7 +684,7 @@ const ExpenseHistory = () => {
 
       {loading && expenses.length === 0 ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={dc(COLORS.primary, 'accent')} />
           <Text style={[styles.loadingText, t.loadingText]}>Loading expense history...</Text>
         </View>
       ) : (
@@ -701,7 +704,7 @@ const ExpenseHistory = () => {
               refreshing={refreshing}
               onRefresh={onRefresh}
               colors={[COLORS.primary]}
-              tintColor={COLORS.primary}
+              tintColor={dc(COLORS.primary, 'accent')}
             />
           }
           onEndReached={handleLoadMore}
@@ -709,7 +712,7 @@ const ExpenseHistory = () => {
           ListFooterComponent={
             isFetchingNextPage ? (
               <View style={styles.footerLoader}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
               </View>
             ) : null
           }
@@ -760,7 +763,7 @@ const ExpenseHistory = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.white,

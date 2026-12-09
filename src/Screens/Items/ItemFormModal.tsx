@@ -25,6 +25,7 @@ import Toast from 'react-native-toast-message';
 import {useTheme} from '../../context/ThemeContext';
 import {appToastConfig} from '../../Components/AppToast';
 import {getApiErrorMessage} from '../../utils/apiError';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 interface Category {
   id?: number;
@@ -60,6 +61,8 @@ const ItemFormModal: React.FC<ItemFormModalProps> = ({
   canEdit,
   canDelete,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const navigation = useNavigation();
   const route = useRoute<any>();
   const isEditMode = !!item;
@@ -492,7 +495,7 @@ const ItemFormModal: React.FC<ItemFormModalProps> = ({
                 <Text style={[styles.label, formTheme.label]}>Category</Text>
                 {categoriesLoading ? (
                   <View style={styles.loadingContainer}>
-                    <ActivityIndicator size="small" color={COLORS.primary} />
+                    <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
                     <Text style={[styles.loadingText, formTheme.loadingText]}>
                       Loading categories...
                     </Text>
@@ -592,7 +595,7 @@ const ItemFormModal: React.FC<ItemFormModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(17, 24, 39, 0.32)',

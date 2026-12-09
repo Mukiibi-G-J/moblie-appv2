@@ -35,6 +35,7 @@ import {CustomerLedgerEntry} from '../../@types/paymentJournal';
 import {QuickIconPressable} from '../../Components';
 import CustomerListItem from './CustomerListItem';
 import CustomerFormModal from './CustomerFormModal';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 const isProtectedGeneralCustomer = (customer?: Customer | null) => {
   const normalizedName = customer?.name?.trim().toLowerCase();
@@ -43,6 +44,8 @@ const isProtectedGeneralCustomer = (customer?: Customer | null) => {
 
 
 const Customers = () => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const insets = useSafeAreaInsets();
@@ -273,7 +276,7 @@ const Customers = () => {
     if (!isFetchingNextPage) return null;
     return (
       <View style={styles.footerLoader}>
-        <ActivityIndicator size="small" color={COLORS.primary} />
+        <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
       </View>
     );
   };
@@ -420,7 +423,7 @@ const Customers = () => {
               refreshing={refreshing} 
               onRefresh={onRefresh}
               colors={[COLORS.primary]}
-              tintColor={COLORS.primary}
+              tintColor={dc(COLORS.primary, 'accent')}
             />
           }
           contentContainerStyle={
@@ -586,7 +589,7 @@ const Customers = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.white,

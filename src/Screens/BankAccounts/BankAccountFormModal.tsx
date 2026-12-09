@@ -21,6 +21,7 @@ import {BankAccount} from '../../@types/bankAccount';
 import {BankAccountServices} from '../../services/BankAccountServices';
 import {formatCurrencyCompact} from '../../utils/currency';
 import Toast from 'react-native-toast-message';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 type BankAccountFormValues = {
   no: string;
@@ -109,6 +110,8 @@ const BankAccountFormModal: React.FC<Props> = ({
   canCreate,
   canEdit,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const topInset = useScreenTopInset();
 
   const [formData, setFormData] = useState<BankAccountFormValues>(emptyForm);
@@ -576,7 +579,7 @@ const BankAccountFormModal: React.FC<Props> = ({
                 onChangeText={text => writeForm({no: text.toUpperCase()})}
                 onBlur={() => autoSaveField('no', formDataRef.current.no)}
                 placeholder="e.g. BANK-01"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 editable={!isEditMode && canWrite}
                 autoCapitalize="characters"
               />
@@ -599,7 +602,7 @@ const BankAccountFormModal: React.FC<Props> = ({
                 onChangeText={text => writeForm({name: text})}
                 onBlur={() => autoSaveField('name', formDataRef.current.name)}
                 placeholder="e.g. Main Bank UGX"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 editable={canWrite}
               />
               {errors.name ? (
@@ -627,7 +630,7 @@ const BankAccountFormModal: React.FC<Props> = ({
                   )
                 }
                 placeholder="Account number at the bank"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 editable={canWrite}
                 keyboardType="default"
               />
@@ -656,7 +659,7 @@ const BankAccountFormModal: React.FC<Props> = ({
                   )
                 }
                 placeholder="Branch or sort code"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 editable={canWrite}
               />
               {errors.bank_branch_no ? (
@@ -747,7 +750,7 @@ const BankAccountFormModal: React.FC<Props> = ({
                   )
                 }
                 placeholder="0"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 keyboardType="decimal-pad"
                 editable={canWrite}
               />
@@ -780,7 +783,7 @@ const BankAccountFormModal: React.FC<Props> = ({
                   autoSaveField('address', formDataRef.current.address || '')
                 }
                 placeholder="Bank branch address"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 multiline
                 numberOfLines={3}
                 editable={canWrite}
@@ -804,7 +807,7 @@ const BankAccountFormModal: React.FC<Props> = ({
                   autoSaveField('contact', formDataRef.current.contact || '')
                 }
                 placeholder="Phone or contact person"
-                placeholderTextColor={COLORS.gray2}
+                placeholderTextColor={dc(COLORS.gray2, 'placeholder')}
                 editable={canWrite}
               />
               {errors.contact ? (
@@ -822,7 +825,7 @@ const BankAccountFormModal: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   pageRoot: {
     flex: 1,
     backgroundColor: COLORS.white,

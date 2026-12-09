@@ -13,6 +13,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {COLORS, FONTS, ICON_BUTTON_HIT_SLOP, ICON_BUTTON_QUICK_PRESS} from '../constants';
 import {QuickIconPressable} from './QuickIconPressable';
 import type {TrackingLotOption} from '../utils/salesTracking';
+import {useDarkColor, useThemedStyles} from '../theme/themedStyles';
 
 type Props = {
   visible: boolean;
@@ -46,6 +47,8 @@ const TrackingSelectionModal: React.FC<Props> = ({
   onConfirmSerials,
   embedded = false,
 }) => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const isSerial = mode === 'serial';
   const [picked, setPicked] = useState<string[]>([]);
 
@@ -120,7 +123,7 @@ const TrackingSelectionModal: React.FC<Props> = ({
 
       {loading ? (
         <View style={styles.centered}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={dc(COLORS.primary, 'accent')} />
           <Text style={styles.loadingText}>
             {isSerial ? 'Loading serials…' : 'Loading lots…'}
           </Text>
@@ -202,7 +205,7 @@ const TrackingSelectionModal: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   embeddedRoot: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 800,

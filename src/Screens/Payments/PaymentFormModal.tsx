@@ -39,6 +39,7 @@ import {
 } from '../../@types/paymentJournal';
 import {PaymentJournalServices} from '../../services/PaymentJournalServices';
 import Toast from 'react-native-toast-message';
+import {useThemedStyles} from '../../theme/themedStyles';
 
 const isProtectedGeneralCustomer = (customer?: {name?: string | null} | null) => {
   const normalizedName = customer?.name?.trim().toLowerCase();
@@ -64,6 +65,7 @@ const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
   canEdit,
   canDelete,
 }) => {
+  const styles = useThemedStyles(baseStyles);
   const isEditMode = !!payment;
   const {colors} = useTheme();
   const insets = useSafeAreaInsets();
@@ -1119,7 +1121,7 @@ const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   pageRoot: {
     flex: 1,
     backgroundColor: COLORS.white,

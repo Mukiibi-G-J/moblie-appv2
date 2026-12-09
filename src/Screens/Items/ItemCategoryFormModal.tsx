@@ -24,6 +24,7 @@ import {
   updateItemCategory,
 } from '../../services/app.services';
 import Toast from 'react-native-toast-message';
+import {useThemedStyles} from '../../theme/themedStyles';
 
 type CategoryFormValues = {
   code: string;
@@ -71,6 +72,7 @@ const ItemCategoryFormModal: React.FC<ItemCategoryFormModalProps> = ({
   canEdit,
   categories,
 }) => {
+  const styles = useThemedStyles(baseStyles);
   const [formData, setFormData] = useState<CategoryFormValues>(emptyCategoryForm);
   const [currentRecord, setCurrentRecord] = useState<ItemCategory | null>(
     category,
@@ -808,7 +810,7 @@ const ItemCategoryFormModal: React.FC<ItemCategoryFormModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   pageRoot: {
     flex: 1,
     backgroundColor: COLORS.white,

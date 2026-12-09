@@ -24,12 +24,15 @@ import {
 } from '../../@types/loans';
 import {LoanServices} from '../../services/LoanServices';
 import LoanFormModal from './LoanFormModal';
+import {useDarkColor, useThemedStyles} from '../../theme/themedStyles';
 
 const STATUS_FILTERS: (LoanStatus | 'All')[] = ['Open', 'Posted', 'Cancelled', 'All'];
 
 const formatAmount = (amount?: number) => formatCurrencyCompact(amount);
 
 const Loans: React.FC = () => {
+  const styles = useThemedStyles(baseStyles);
+  const dc = useDarkColor();
   const {canRead, canCreate, canEdit, canDelete} = usePermissions();
   const PAGE_NAME = PAGE_NAMES.LOAN_REGISTRATION;
   const [loans, setLoans] = useState<Loan[]>([]);
@@ -294,13 +297,13 @@ const Loans: React.FC = () => {
       <View style={styles.searchContainer}>
         <TextInput
           placeholder="Search loans..."
-          placeholderTextColor={COLORS.gray}
+          placeholderTextColor={dc(COLORS.gray, 'placeholder')}
           value={searchQuery}
           onChangeText={setSearchQuery}
           style={styles.searchInput}
         />
         {searchLoading && (
-          <ActivityIndicator size="small" color={COLORS.primary} />
+          <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
         )}
       </View>
       <View style={styles.filterRow}>
@@ -337,7 +340,7 @@ const Loans: React.FC = () => {
       {renderHeader()}
       {loading && page === 1 ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={dc(COLORS.primary, 'accent')} />
           <Text style={styles.loadingText}>Loading loans...</Text>
         </View>
       ) : (
@@ -368,7 +371,7 @@ const Loans: React.FC = () => {
           ListFooterComponent={
             loading && page > 1 ? (
               <View style={styles.footerLoader}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
+                <ActivityIndicator size="small" color={dc(COLORS.primary, 'accent')} />
               </View>
             ) : null
           }
@@ -396,7 +399,7 @@ const Loans: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: {flex: 1, backgroundColor: COLORS.white},
   header: {
     padding: SIZES.padding,
