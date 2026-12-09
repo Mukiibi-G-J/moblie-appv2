@@ -688,10 +688,9 @@ const PrinterConfig: React.FC = () => {
                   Setup tips
                 </Text>
                 <Text style={[styles.infoCardBody, {color: colors.textSecondary}]}>
-                  Many handheld POS units expose the internal 58mm printer as a paired
-                  Bluetooth device: pair it in Android Bluetooth settings, then scan
-                  and select it here (or use Auto detect). Use Test printer when
-                  connected.
+                  {Platform.OS === 'ios'
+                    ? 'Don’t pair the printer in iPhone Settings (iPhone will say it is not supported). Turn the printer on, tap Scan for printers here and select it. iPhone works with Bluetooth LE printers only. Use Test printer when connected.'
+                    : 'Many handheld POS units expose the internal 58mm printer as a paired Bluetooth device: pair it in Android Bluetooth settings, then scan and select it here (or use Auto detect). Use Test printer when connected.'}
                 </Text>
               </View>
             </>

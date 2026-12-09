@@ -162,7 +162,7 @@ index 0928709..a64e075 100644
              stopScan()
          case .unauthorized:
 diff --git a/node_modules/@finan-me/react-native-thermal-printer/ios/Printing/PrintConnection.swift b/node_modules/@finan-me/react-native-thermal-printer/ios/Printing/PrintConnection.swift
-index 1a6057e..bd31286 100644
+index 1a6057e..20f14f2 100644
 --- a/node_modules/@finan-me/react-native-thermal-printer/ios/Printing/PrintConnection.swift
 +++ b/node_modules/@finan-me/react-native-thermal-printer/ios/Printing/PrintConnection.swift
 @@ -183,11 +183,15 @@ class LANPrintConnection: PrintConnection {
@@ -203,7 +203,7 @@ index 1a6057e..bd31286 100644
                                  timeout.cancel()
                                  continuation.resume(returning: false)
                              }
-@@ -287,6 +291,15 @@ class BLEPrintConnection: NSObject, PrintConnection {
+@@ -287,6 +291,38 @@ class BLEPrintConnection: NSObject, PrintConnection {
          CBUUID(string: "E7810A71-73AE-499D-8C15-FAA9AEF0C3F2")  // Another common printer UUID
      ]
  
@@ -214,12 +214,35 @@ index 1a6057e..bd31286 100644
 +        CBUUID(string: "180A")  // Device Information
 +    ]
 +    private var servicesLeftToInspect = 0
-+    private var fallbackCharacteristic: CBCharacteristic?
++    private var bestCharacteristic: CBCharacteristic?
++    private var bestCharacteristicScore = -1
++
++    // Zentro patch: characteristics known to carry print data. Microchip/ISSC printers
++    // (PT-210, many 58 mm units) also expose 1E4D on the same service, which is
++    // writable but is the printer-to-phone channel: data written there never prints.
++    private static let knownPrintCharacteristicUUIDs = [
++        CBUUID(string: "49535343-8841-43F4-A8D4-EC0E34729BB3"), // ISSC transparent UART RX
++        CBUUID(string: "BEF8D6C9-9C21-4C9E-B632-BD58C1009F9F"), // E7810A71 printer service
++        CBUUID(string: "2AF1"),                                 // 18F0 printer service
++        CBUUID(string: "FF02"),
++        CBUUID(string: "FFE1")
++    ]
++
++    private func printChannelScore(_ characteristic: CBCharacteristic, in service: CBService) -> Int {
++        let props = characteristic.properties
++        guard props.contains(.write) || props.contains(.writeWithoutResponse) else { return -1 }
++        var score = 0
++        if Self.knownPrintCharacteristicUUIDs.contains(characteristic.uuid) { score += 100 }
++        if Self.printerServiceUUIDs.contains(service.uuid) { score += 10 }
++        if !props.contains(.notify) && !props.contains(.indicate) { score += 5 }
++        if props.contains(.writeWithoutResponse) { score += 1 }
++        return score
++    }
 +
      init(uuid: String) {
          self.deviceUUID = uuid
          super.init()
-@@ -344,9 +357,10 @@ class BLEPrintConnection: NSObject, PrintConnection {
+@@ -344,9 +380,10 @@ class BLEPrintConnection: NSObject, PrintConnection {
                          }
                      }
  
@@ -232,7 +255,37 @@ index 1a6057e..bd31286 100644
                          options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
                      )
  
-@@ -490,7 +504,8 @@ extension BLEPrintConnection: CBCentralManagerDelegate {
+@@ -392,7 +429,13 @@ class BLEPrintConnection: NSObject, PrintConnection {
+         // OLD: chunkSize=185, delay=50ms (slow: ~6.25s for 23KB)
+         // NEW: chunkSize=150, delay=15ms (safe & fast: ~2.3s for 23KB, exact zywell match)
+         // NOTE: 250 bytes was too large, printer didn't print (buffer overflow?)
+-        let chunkSize = 150  // Match zywell exactly (proven safe for all printers)
++        // Zentro patch: never write more than the link allows. iOS silently drops a
++        // write-without-response larger than maximumWriteValueLength, so a fixed 150
++        // bytes printed nothing on printers with a small MTU (e.g. 20 bytes on PT-210).
++        let preferredWriteType: CBCharacteristicWriteType =
++            characteristic.properties.contains(.writeWithoutResponse) ? .withoutResponse : .withResponse
++        let linkLimit = peripheral.maximumWriteValueLength(for: preferredWriteType)
++        let chunkSize = max(20, min(150, linkLimit))
+         let delayMs = 15     // Match zywell exactly (15-20ms range, using 15ms)
+ 
+         var offset = 0
+@@ -430,7 +473,13 @@ class BLEPrintConnection: NSObject, PrintConnection {
+                     throw PrintError.sendFailed(getAddress(), reason: "Failed to write BLE characteristic")
+                 }
+             } else {
+-                // Write without response (preferred for speed)
++                // Write without response (preferred for speed). Zentro patch: wait while
++                // the iOS transmit queue is full, or the write is dropped.
++                var waitedMs = 0
++                while !peripheral.canSendWriteWithoutResponse && waitedMs < 3000 {
++                    try await Task.sleep(nanoseconds: 5_000_000)
++                    waitedMs += 5
++                }
+                 peripheral.writeValue(chunk, for: characteristic, type: writeType)
+             }
+ 
+@@ -490,7 +539,8 @@ extension BLEPrintConnection: CBCentralManagerDelegate {
  
      func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
          print("[Native:iOS] BLEPrintConnection.didConnect - PROCESS: Connected, discovering services")
@@ -242,7 +295,7 @@ index 1a6057e..bd31286 100644
      }
  
      func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
-@@ -518,31 +533,64 @@ extension BLEPrintConnection: CBPeripheralDelegate {
+@@ -518,31 +568,59 @@ extension BLEPrintConnection: CBPeripheralDelegate {
          }
  
          // Look for write characteristic in discovered services
@@ -251,7 +304,8 @@ index 1a6057e..bd31286 100644
 +            !Self.ignoredServiceUUIDs.contains($0.uuid)
 +        }
 +        servicesLeftToInspect = services.count
-+        fallbackCharacteristic = nil
++        bestCharacteristic = nil
++        bestCharacteristicScore = -1
 +        if services.isEmpty {
 +            connectionContinuation?.resume(returning: false)
 +            connectionContinuation = nil
@@ -269,19 +323,13 @@ index 1a6057e..bd31286 100644
 +        guard writeCharacteristic == nil else { return }
 +
 +        if error == nil {
-+            // Zentro patch: a known printer service wins at once; otherwise remember the
-+            // first writable characteristic and use it once every service was inspected.
-+            let isPrinterService = Self.printerServiceUUIDs.contains(service.uuid)
++            // Zentro patch: score every writable characteristic; choose once all
++            // services were inspected.
 +            for characteristic in service.characteristics ?? [] {
-+                if characteristic.properties.contains(.write) ||
-+                   characteristic.properties.contains(.writeWithoutResponse) {
-+                    if isPrinterService {
-+                        useWriteCharacteristic(characteristic)
-+                        return
-+                    }
-+                    if fallbackCharacteristic == nil {
-+                        fallbackCharacteristic = characteristic
-+                    }
++                let score = printChannelScore(characteristic, in: service)
++                if score > bestCharacteristicScore {
++                    bestCharacteristicScore = score
++                    bestCharacteristic = characteristic
 +                }
 +            }
 +        } else {
@@ -298,8 +346,8 @@ index 1a6057e..bd31286 100644
 -                print("[Native:iOS] BLEPrintConnection.didDiscoverCharacteristics - SUCCESS: Found write characteristic: \(characteristic.uuid)")
 -                connectionContinuation?.resume(returning: true)
 +        if servicesLeftToInspect <= 0 {
-+            if let fallback = fallbackCharacteristic {
-+                useWriteCharacteristic(fallback)
++            if let best = bestCharacteristic {
++                useWriteCharacteristic(best)
 +            } else {
 +                connectionContinuation?.resume(returning: false)
                  connectionContinuation = nil
