@@ -70,6 +70,11 @@ const PrinterConfig: React.FC = () => {
     try {
       const savedType = await printService.syncPrinterTypeFromStorage();
       setPrinterType(savedType);
+      if (Platform.OS === 'ios') {
+        // Show the printer saved earlier (the real connection opens when printing).
+        await bluetoothService.ensureConnectedFromStorage();
+        checkBluetoothConnection();
+      }
       if (Platform.OS === 'android') {
         await bluetoothService.ensureConnectedFromStorage();
         if (savedType === 'auto' && !bluetoothService.isPrinterConnected()) {
@@ -169,15 +174,6 @@ const PrinterConfig: React.FC = () => {
   };
 
   const scanForPrinters = async () => {
-    if (Platform.OS !== 'android') {
-      Toast.show({
-        type: 'info',
-        text1: 'Not supported',
-        text2: 'Bluetooth printing is only available on Android',
-      });
-      return;
-    }
-
     const ready = await ensureBluetoothReady();
     if (!ready) {
       return;
@@ -195,7 +191,9 @@ const PrinterConfig: React.FC = () => {
           type: 'info',
           text1: 'No printers found',
           text2:
-            'Make sure your printer is powered on and paired in Bluetooth settings',
+            Platform.OS === 'ios'
+              ? 'Turn the printer on and keep it close. iPhone only works with Bluetooth LE (BLE) printers.'
+              : 'Make sure your printer is powered on and paired in Bluetooth settings',
         });
       } else {
         Toast.show({

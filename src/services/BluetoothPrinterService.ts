@@ -255,12 +255,26 @@ class BluetoothPrinterService {
    * Whether the device Bluetooth radio is on.
    */
   public async isBluetoothEnabled(): Promise<boolean> {
+    return (await this.getBluetoothState()) === 'PoweredOn';
+  }
+
+  /**
+   * iOS reports 'Unknown' until CoreBluetooth starts and the user answers the
+   * Bluetooth permission prompt, so wait for a real state (up to ~20 s) there.
+   */
+  private async getBluetoothState(): Promise<string> {
     try {
-      const state = await BluetoothStateManager.getState();
-      return state === 'PoweredOn';
+      let state: string = await BluetoothStateManager.getState();
+      if (Platform.OS === 'ios') {
+        for (let i = 0; state === 'Unknown' && i < 100; i++) {
+          await new Promise(resolve => setTimeout(resolve, 200));
+          state = await BluetoothStateManager.getState();
+        }
+      }
+      return state;
     } catch (error) {
       console.warn('Failed to read Bluetooth state:', error);
-      return false;
+      return 'Unknown';
     }
   }
 
@@ -357,7 +371,16 @@ class BluetoothPrinterService {
     try {
       console.log('Starting Bluetooth scan...');
 
-      if (!(await this.isBluetoothEnabled())) {
+      const bluetoothState = await this.getBluetoothState();
+      if (Platform.OS === 'ios' && bluetoothState === 'Unauthorized') {
+        Toast.show({
+          type: 'error',
+          text1: 'Allow Bluetooth for ZentroApp',
+          text2: 'Open Settings → ZentroApp and turn on Bluetooth, then scan again.',
+        });
+        return [];
+      }
+      if (bluetoothState !== 'PoweredOn') {
         Toast.show({
           type: 'error',
           text1: 'Bluetooth is off',
@@ -538,16 +561,23 @@ class BluetoothPrinterService {
           });
         }
 
-        // Wait for discovery to complete (max 10 seconds)
+        // Wait for discovery to complete (native scan runs 10 seconds)
         const startTime = Date.now();
-        const timeout = 10000; // 10 seconds
+        const timeout = 12000;
 
         while (!discoveryComplete && Date.now() - startTime < timeout) {
           await new Promise(resolve => setTimeout(resolve, 100));
         }
 
-        // Convert map to array
-        devices.push(...Array.from(discoveredDevices.values()));
+        // Convert map to array. iOS lists every nearby BLE device (watches, TVs,
+        // headphones); unnamed ones are never a printer someone can pick.
+        devices.push(
+          ...Array.from(discoveredDevices.values()).filter(
+            device =>
+              Platform.OS !== 'ios' ||
+              (device.name && device.name !== 'Unknown Device'),
+          ),
+        );
 
         // Clean up listeners
         subscriptions.forEach(sub => {

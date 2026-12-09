@@ -99,8 +99,70 @@ index d29fc3d..ccf8076 100644
                  // Default
                  else -> unknown(e)
              }
+diff --git a/node_modules/@finan-me/react-native-thermal-printer/ios/Discovery/BluetoothDiscovery.swift b/node_modules/@finan-me/react-native-thermal-printer/ios/Discovery/BluetoothDiscovery.swift
+index 0928709..a64e075 100644
+--- a/node_modules/@finan-me/react-native-thermal-printer/ios/Discovery/BluetoothDiscovery.swift
++++ b/node_modules/@finan-me/react-native-thermal-printer/ios/Discovery/BluetoothDiscovery.swift
+@@ -26,6 +26,8 @@ class BluetoothDiscovery: NSObject {
+     private var connectedPeripheral: CBPeripheral?
+     private var pairedDevices: [[String: Any]] = []
+     private var isInitialized = false
++    // Zentro patch: scan requested before the central manager reported .poweredOn.
++    private var pendingScan = false
+ 
+     init(eventEmitter: RCTEventEmitter? = nil) {
+         self.eventEmitter = eventEmitter
+@@ -88,12 +90,18 @@ class BluetoothDiscovery: NSObject {
+             emitDeviceFound(deviceInfo)
+         }
+ 
+-        // Start scanning for all peripherals (no service filter)
+-        print("[Native:iOS] BluetoothDiscovery.scanDevices - START: Scanning for peripherals")
+-        central.scanForPeripherals(
+-            withServices: nil,
+-            options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
+-        )
++        // Start scanning for all peripherals (no service filter). Right after init the
++        // state is still .unknown and scanning would be ignored: start when powered on.
++        if central.state == .poweredOn {
++            print("[Native:iOS] BluetoothDiscovery.scanDevices - START: Scanning for peripherals")
++            central.scanForPeripherals(
++                withServices: nil,
++                options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
++            )
++        } else {
++            print("[Native:iOS] BluetoothDiscovery.scanDevices - PROCESS: Waiting for Bluetooth to power on")
++            pendingScan = true
++        }
+ 
+         // Set timeout (10 seconds for testing, can change to 30 later)
+         let scanTimeoutInterval: TimeInterval = 10.0
+@@ -149,6 +157,7 @@ class BluetoothDiscovery: NSObject {
+ 
+         scanTimer?.invalidate()
+         scanTimer = nil
++        pendingScan = false
+ 
+         if let central = centralManager, central.isScanning {
+             central.stopScan()
+@@ -252,8 +261,13 @@ extension BluetoothDiscovery: CBCentralManagerDelegate {
+ 
+         switch central.state {
+         case .poweredOn:
+-            // Ready to scan
+-            break
++            if pendingScan && isScanning {
++                pendingScan = false
++                central.scanForPeripherals(
++                    withServices: nil,
++                    options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
++                )
++            }
+         case .poweredOff:
+             stopScan()
+         case .unauthorized:
 diff --git a/node_modules/@finan-me/react-native-thermal-printer/ios/Printing/PrintConnection.swift b/node_modules/@finan-me/react-native-thermal-printer/ios/Printing/PrintConnection.swift
-index 1a6057e..38ec836 100644
+index 1a6057e..bd31286 100644
 --- a/node_modules/@finan-me/react-native-thermal-printer/ios/Printing/PrintConnection.swift
 +++ b/node_modules/@finan-me/react-native-thermal-printer/ios/Printing/PrintConnection.swift
 @@ -183,11 +183,15 @@ class LANPrintConnection: PrintConnection {
@@ -141,3 +203,158 @@ index 1a6057e..38ec836 100644
                                  timeout.cancel()
                                  continuation.resume(returning: false)
                              }
+@@ -287,6 +291,15 @@ class BLEPrintConnection: NSObject, PrintConnection {
+         CBUUID(string: "E7810A71-73AE-499D-8C15-FAA9AEF0C3F2")  // Another common printer UUID
+     ]
+ 
++    // Zentro patch: standard services that are never the printer's data channel.
++    private static let ignoredServiceUUIDs = [
++        CBUUID(string: "1800"), // Generic Access (device name is writable on some devices)
++        CBUUID(string: "1801"), // Generic Attribute
++        CBUUID(string: "180A")  // Device Information
++    ]
++    private var servicesLeftToInspect = 0
++    private var fallbackCharacteristic: CBCharacteristic?
++
+     init(uuid: String) {
+         self.deviceUUID = uuid
+         super.init()
+@@ -344,9 +357,10 @@ class BLEPrintConnection: NSObject, PrintConnection {
+                         }
+                     }
+ 
+-                    // If not found by UUID, scan for it
++                    // If not found by UUID, scan for it. Zentro patch: no service filter,
++                    // many printers advertise other services (FFE0, FF00) or none.
+                     centralManager?.scanForPeripherals(
+-                        withServices: Self.printerServiceUUIDs,
++                        withServices: nil,
+                         options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
+                     )
+ 
+@@ -490,7 +504,8 @@ extension BLEPrintConnection: CBCentralManagerDelegate {
+ 
+     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
+         print("[Native:iOS] BLEPrintConnection.didConnect - PROCESS: Connected, discovering services")
+-        peripheral.discoverServices(Self.printerServiceUUIDs.isEmpty ? nil : Self.printerServiceUUIDs)
++        // Zentro patch: discover every service; the write characteristic is picked below.
++        peripheral.discoverServices(nil)
+     }
+ 
+     func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
+@@ -518,31 +533,64 @@ extension BLEPrintConnection: CBPeripheralDelegate {
+         }
+ 
+         // Look for write characteristic in discovered services
+-        for service in peripheral.services ?? [] {
++        let services = (peripheral.services ?? []).filter {
++            !Self.ignoredServiceUUIDs.contains($0.uuid)
++        }
++        servicesLeftToInspect = services.count
++        fallbackCharacteristic = nil
++        if services.isEmpty {
++            connectionContinuation?.resume(returning: false)
++            connectionContinuation = nil
++            return
++        }
++        for service in services {
+             peripheral.discoverCharacteristics(nil, for: service)
+         }
+     }
+ 
+     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
+-        guard error == nil else {
++        servicesLeftToInspect -= 1
++        // Already chose a characteristic for this connection.
++        guard writeCharacteristic == nil else { return }
++
++        if error == nil {
++            // Zentro patch: a known printer service wins at once; otherwise remember the
++            // first writable characteristic and use it once every service was inspected.
++            let isPrinterService = Self.printerServiceUUIDs.contains(service.uuid)
++            for characteristic in service.characteristics ?? [] {
++                if characteristic.properties.contains(.write) ||
++                   characteristic.properties.contains(.writeWithoutResponse) {
++                    if isPrinterService {
++                        useWriteCharacteristic(characteristic)
++                        return
++                    }
++                    if fallbackCharacteristic == nil {
++                        fallbackCharacteristic = characteristic
++                    }
++                }
++            }
++        } else {
+             print("[Native:iOS] BLEPrintConnection.didDiscoverCharacteristics - ERROR: \(error!)")
+-            return
+         }
+ 
+-        // Find write characteristic
+-        for characteristic in service.characteristics ?? [] {
+-            if characteristic.properties.contains(.write) ||
+-               characteristic.properties.contains(.writeWithoutResponse) {
+-                writeCharacteristic = characteristic
+-                isConnected = true
+-                print("[Native:iOS] BLEPrintConnection.didDiscoverCharacteristics - SUCCESS: Found write characteristic: \(characteristic.uuid)")
+-                connectionContinuation?.resume(returning: true)
++        if servicesLeftToInspect <= 0 {
++            if let fallback = fallbackCharacteristic {
++                useWriteCharacteristic(fallback)
++            } else {
++                connectionContinuation?.resume(returning: false)
+                 connectionContinuation = nil
+-                return
+             }
+         }
+     }
+ 
++    private func useWriteCharacteristic(_ characteristic: CBCharacteristic) {
++        writeCharacteristic = characteristic
++        isConnected = true
++        print("[Native:iOS] BLEPrintConnection.didDiscoverCharacteristics - SUCCESS: Found write characteristic: \(characteristic.uuid)")
++        connectionContinuation?.resume(returning: true)
++        connectionContinuation = nil
++    }
++
+     func peripheral(_ peripheral: CBPeripheral, didWriteValueFor characteristic: CBCharacteristic, error: Error?) {
+         if let error = error {
+             print("[Native:iOS] BLEPrintConnection.didWriteValue - ERROR: \(error)")
+diff --git a/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.swift b/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.swift
+index 3dd312e..b2ec2cb 100644
+--- a/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.swift
++++ b/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.swift
+@@ -57,12 +57,16 @@ class RNThermalPrinter: RCTEventEmitter {
+         resolve: @escaping RCTPromiseResolveBlock,
+         reject: @escaping RCTPromiseRejectBlock
+     ) {
+-        if bluetoothDiscovery == nil {
+-            bluetoothDiscovery = BluetoothDiscovery(eventEmitter: self)
+-        }
++        // Zentro patch: discovery state is touched by CoreBluetooth on the main queue,
++        // so create and start it there too (RN calls this on a background queue).
++        DispatchQueue.main.async {
++            if self.bluetoothDiscovery == nil {
++                self.bluetoothDiscovery = BluetoothDiscovery(eventEmitter: self)
++            }
+ 
+-        let result = bluetoothDiscovery?.scanDevices() ?? ["success": false, "error": "Failed to initialize"]
+-        resolve(result)
++            let result = self.bluetoothDiscovery?.scanDevices() ?? ["success": false, "error": "Failed to initialize"]
++            resolve(result)
++        }
+     }
+ 
+     /**
+@@ -73,8 +77,10 @@ class RNThermalPrinter: RCTEventEmitter {
+         resolve: @escaping RCTPromiseResolveBlock,
+         reject: @escaping RCTPromiseRejectBlock
+     ) {
+-        bluetoothDiscovery?.stopScan()
+-        resolve(true)
++        DispatchQueue.main.async {
++            self.bluetoothDiscovery?.stopScan()
++            resolve(true)
++        }
+     }
+ 
+     // MARK: - NEW SIMPLIFIED APIs
