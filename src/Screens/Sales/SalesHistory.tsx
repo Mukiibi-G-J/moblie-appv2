@@ -75,6 +75,11 @@ import SalesHistoryListItem, {
   salesHistoryPaymentLabel,
 } from './SalesHistoryListItem';
 import SalesInvoiceStatusBadge from './SalesInvoiceStatusBadge';
+import {
+  fiscalFromInvoice,
+  loadPostedReceiptFiscal,
+  receiptFieldsFromFiscal,
+} from '../../services/postedReceiptFiscal';
 
 type DateFilter =
   | 'today'
@@ -671,6 +676,24 @@ const SalesHistory = () => {
         }
 
         const total = Number(invoice.total_amount) || 0;
+        // EFRIS FDN, verification code, QR and VAT come from the invoice detail;
+        // the history list row doesn't carry them.
+        let fiscal = fiscalFromInvoice(invoice);
+        if (!fiscal.efrisFdn || !fiscal.vatKnown) {
+          const loaded = await loadPostedReceiptFiscal(
+            invoice.id,
+            invoice.invoice_no,
+          );
+          if (loaded) {
+            fiscal = {
+              ...loaded,
+              efrisFdn: loaded.efrisFdn || fiscal.efrisFdn,
+              efrisVerificationCode:
+                loaded.efrisVerificationCode || fiscal.efrisVerificationCode,
+              efrisQrCode: loaded.efrisQrCode || fiscal.efrisQrCode,
+            };
+          }
+        }
         const amountReceived = Number(invoice.amount_received);
         const change = Number(invoice.change_amount);
         const printed = await printService.printReceipt({
@@ -692,10 +715,14 @@ const SalesHistory = () => {
             ? amountReceived
             : undefined,
           change: Number.isFinite(change) ? change : undefined,
-          paymentMethod: salesHistoryPaymentLabel(invoice),
+          paymentMethod:
+            salesHistoryPaymentLabel(invoice) === '—'
+              ? undefined
+              : salesHistoryPaymentLabel(invoice),
           saleDate: invoice.document_date || invoice.created_at,
           companyInfo,
           compactReceipt: true,
+          ...receiptFieldsFromFiscal(fiscal, total),
         });
         if (!printed) {
           Toast.show({

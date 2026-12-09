@@ -203,6 +203,9 @@ export function appendEfrisQrRaster(bytes: number[], payload: string): void {
     bytes.push(0x0a);
   }
   bytes.push(0x1b, 0x32);
+  // Some BLE printers (PT-210) clip the first text line after a bit image;
+  // a blank line lets the image finish before the FDN prints.
+  bytes.push(0x0a);
 }
 
 /** Base64 of the GS v 0 QR raster, for the USB raw print path. */

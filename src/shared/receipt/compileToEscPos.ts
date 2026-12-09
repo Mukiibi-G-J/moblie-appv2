@@ -8,11 +8,67 @@ type EscPosTextStyle = {
   double?: boolean;
 };
 
-function encodeEscPosText(text: string): number[] {
-  if (typeof TextEncoder !== "undefined") {
-    return Array.from(new TextEncoder().encode(text));
+const PRINTER_CHAR_MAP: Record<string, string> = {
+  "‐": "-",
+  "‑": "-",
+  "‒": "-",
+  "–": "-",
+  "—": "-",
+  "―": "-",
+  "−": "-",
+  "‘": "'",
+  "’": "'",
+  "‚": "'",
+  "′": "'",
+  "“": '"',
+  "”": '"',
+  "„": '"',
+  "″": '"',
+  "…": "...",
+  "•": "*",
+  "·": ".",
+  " ": " ",
+  " ": " ",
+  " ": " ",
+  " ": " ",
+  "×": "x",
+  "€": "EUR",
+  "£": "GBP",
+};
+
+/**
+ * Thermal printers print one byte per character from their own code page.
+ * UTF-8 bytes of a dash or accent come out as junk (a PT-210 printed "—" as
+ * a black block and "ö") and push the line past the paper width, so keep
+ * receipt text plain ASCII.
+ */
+export function toPrinterText(text: string): string {
+  let out = "";
+  let source = String(text);
+  try {
+    source = source.normalize("NFKD");
+  } catch {
+    // engine without Unicode normalization: accented letters become "?"
   }
-  return Array.from(text).map((char) => char.charCodeAt(0) & 0xff);
+  for (const char of source) {
+    const code = char.charCodeAt(0);
+    if (code === 0x0a || (code >= 0x20 && code < 0x7f)) {
+      out += char;
+    } else if (code >= 0x0300 && code <= 0x036f) {
+      // combining accent left by NFKD: drop it, keep the base letter
+    } else if (PRINTER_CHAR_MAP[char] != null) {
+      out += PRINTER_CHAR_MAP[char];
+    } else if (code < 0x20) {
+      // other control characters would act as printer commands
+    } else {
+      out += "?";
+    }
+  }
+  return out;
+}
+
+function encodeEscPosText(text: string): number[] {
+  return Array.from(toPrinterText(text)).map((char) => char.charCodeAt(0) & 0x7f);
 }
 
 function appendEscPosInit(bytes: number[]): void {
@@ -62,7 +118,12 @@ function appendNode(
       appendEfrisQrRaster(bytes, node.text || "");
       break;
     case "row": {
-      const line = padReceiptColumns(node.left || "", node.right || "", cols);
+      // Pad after converting, so the columns line up in printed characters.
+      const line = padReceiptColumns(
+        toPrinterText(node.left || ""),
+        toPrinterText(node.right || ""),
+        cols,
+      );
       appendEscPosText(bytes, line, {
         bold: skipBold ? false : style.bold,
       });
