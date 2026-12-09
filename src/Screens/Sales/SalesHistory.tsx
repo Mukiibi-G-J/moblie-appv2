@@ -77,6 +77,7 @@ import SalesHistoryListItem, {
 import SalesInvoiceStatusBadge from './SalesInvoiceStatusBadge';
 import {
   fiscalFromInvoice,
+  loadLinkedSalesInvoiceFiscal,
   loadPostedReceiptFiscal,
   receiptFieldsFromFiscal,
 } from '../../services/postedReceiptFiscal';
@@ -679,11 +680,16 @@ const SalesHistory = () => {
         // EFRIS FDN, verification code, QR and VAT come from the invoice detail;
         // the history list row doesn't carry them.
         let fiscal = fiscalFromInvoice(invoice);
-        if (!fiscal.efrisFdn || !fiscal.vatKnown) {
-          const loaded = await loadPostedReceiptFiscal(
-            invoice.id,
-            invoice.invoice_no,
-          );
+        if (!fiscal.efrisQrCode || !fiscal.vatKnown) {
+          // Posted rows carry the PSIN id/number; the FDN and QR live on the
+          // linked SalesInvoice.
+          const loaded =
+            (isPostedSale(invoice.status)
+              ? await loadLinkedSalesInvoiceFiscal(
+                  invoice.sales_invoice_system_id,
+                )
+              : null) ??
+            (await loadPostedReceiptFiscal(invoice.id, invoice.invoice_no));
           if (loaded) {
             fiscal = {
               ...loaded,

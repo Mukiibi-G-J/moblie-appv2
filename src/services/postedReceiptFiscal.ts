@@ -92,6 +92,32 @@ export async function loadPostedReceiptFiscal(
   }
 }
 
+/**
+ * Fiscal fields for a posted (PSIN) archive row. Its id and number are not the
+ * SalesInvoice's, so resolve the live SalesInvoice from sales_invoice_system_id
+ * first and read FDN / QR from its detail.
+ */
+export async function loadLinkedSalesInvoiceFiscal(
+  salesInvoiceSystemId: string | null | undefined,
+): Promise<PostedReceiptFiscal | null> {
+  const systemId = String(salesInvoiceSystemId || '').trim();
+  if (!systemId) {
+    return null;
+  }
+  try {
+    const {fetchPageDataRecord, PAGE_IDS} = await import('./pageDataService');
+    const row = await fetchPageDataRecord(PAGE_IDS.SalesInvoiceList, systemId);
+    const id = invoiceIdFromPostedPayload(row);
+    if (id == null) {
+      return null;
+    }
+    const invoiceNo = String(row.invoice_no ?? row.no ?? '').trim();
+    return await loadPostedReceiptFiscal(id, invoiceNo || undefined);
+  } catch {
+    return null;
+  }
+}
+
 export function invoiceIdFromPostedPayload(invoice: unknown): number | string | undefined {
   const rec = asRecord(invoice);
   const id = rec.id ?? rec.pk;

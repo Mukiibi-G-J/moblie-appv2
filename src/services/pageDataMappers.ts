@@ -172,6 +172,16 @@ export function mapPageDataSale(row: PageDataRecord): Record<string, unknown> {
     closed,
     user_name: asString(row.user_name) || undefined,
     created_at: asString(row.created_at) || undefined,
+    // Virtual EFRIS columns on the posted list (present when EFRIS is on).
+    ...(asString(row.efris_fdn)
+      ? {
+          efris: {
+            fdn: asString(row.efris_fdn),
+            verification_code:
+              asString(row.efris_verification_code) || undefined,
+          },
+        }
+      : {}),
   };
 }
 
