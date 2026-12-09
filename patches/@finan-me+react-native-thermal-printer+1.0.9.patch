@@ -319,6 +319,41 @@ index 1a6057e..bd31286 100644
      func peripheral(_ peripheral: CBPeripheral, didWriteValueFor characteristic: CBCharacteristic, error: Error?) {
          if let error = error {
              print("[Native:iOS] BLEPrintConnection.didWriteValue - ERROR: \(error)")
+diff --git a/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.m b/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.m
+index 79bdc49..bc67a6b 100644
+--- a/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.m
++++ b/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.m
+@@ -20,27 +20,19 @@ RCT_EXTERN_METHOD(stopScanDevices
+                   : (RCTPromiseRejectBlock)reject)
+ 
+ // ===== Connection Flow =====
++// Zentro patch: removed connect / isConnected. They have no Swift implementation, and
++// React Native's new architecture crashes (null method signature in
++// parseExportedMethods) the first time the module is used if any declared method is missing.
+ RCT_EXTERN_METHOD(testConnection
+                   : (NSString *)address resolver
+                   : (RCTPromiseResolveBlock)resolve rejecter
+                   : (RCTPromiseRejectBlock)reject)
+ 
+-RCT_EXTERN_METHOD(connect
+-                  : (NSString *)address withOptions
+-                  : (NSDictionary *)options resolver
+-                  : (RCTPromiseResolveBlock)resolve rejecter
+-                  : (RCTPromiseRejectBlock)reject)
+-
+ RCT_EXTERN_METHOD(disconnect
+                   : (NSString *)address resolver
+                   : (RCTPromiseResolveBlock)resolve rejecter
+                   : (RCTPromiseRejectBlock)reject)
+ 
+-RCT_EXTERN_METHOD(isConnected
+-                  : (NSString *)address resolver
+-                  : (RCTPromiseResolveBlock)resolve rejecter
+-                  : (RCTPromiseRejectBlock)reject)
+-
+ // ===== Printing Flow =====
+ RCT_EXTERN_METHOD(printRaw
+                   : (NSString *)address data
 diff --git a/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.swift b/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.swift
 index 3dd312e..b2ec2cb 100644
 --- a/node_modules/@finan-me/react-native-thermal-printer/ios/RNThermalPrinterModule.swift
