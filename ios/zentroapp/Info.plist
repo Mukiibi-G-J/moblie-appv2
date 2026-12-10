@@ -50,6 +50,8 @@
 	<string>Zentro lets you choose photos from your library for products, your business logo and your profile.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Zentro saves receipts and reports you export to your photo library.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Zentro uses Face ID so you can sign in without typing your password.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Zentro uses your contacts so you can quickly add customers from your address book.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

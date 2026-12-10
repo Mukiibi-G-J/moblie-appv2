@@ -27,7 +27,8 @@ import {runOfflineBootstrapIfNeeded} from '../../services/offline/offlineBootstr
 import {USE_TEST_ENV} from '../../config/api.config';
 import {isSimulateOfflineSettingAvailable} from '../../utils/simulatedOfflineGate';
 import {getEffectiveIsOnline} from '../../utils/posConnectivity';
-import {useAuth} from '../../context/Store';
+import {useAppContext, useAuth} from '../../context/Store';
+import BiometricLoginSetting from './BiometricLoginSetting';
 import {DEFAULT_LOCAL_CURRENCY_CODE} from '../../utils/currency';
 import {
   requestNotificationPermission,
@@ -107,6 +108,7 @@ const Settings = () => {
   const {state, dispatch} = useSearchMode();
   const offline = useOffline();
   const {auth} = useAuth();
+  const impersonating = Boolean(useAppContext()?.impersonation);
   const [downloadingCatalog, setDownloadingCatalog] = useState(false);
   const localCurrencyCode =
     auth.localCurrencyCode || DEFAULT_LOCAL_CURRENCY_CODE;
@@ -293,6 +295,20 @@ const Settings = () => {
               </View>,
             )}
           </View>
+
+          {impersonating ? null : (
+            <View style={styles.sectionBlock}>
+              {renderSectionTitle('Security')}
+              {renderSectionCard(
+                <BiometricLoginSetting
+                  email={auth.email}
+                  renderRow={row => (
+                    <SettingsRow icon={icons.lock} colors={colors} {...row} />
+                  )}
+                />,
+              )}
+            </View>
+          )}
 
           <View style={styles.sectionBlock}>
             {renderSectionTitle('Regional')}

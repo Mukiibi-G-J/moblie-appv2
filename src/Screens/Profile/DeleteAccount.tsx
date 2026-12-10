@@ -17,6 +17,7 @@ import {COLORS, FONTS, icons} from '../../constants';
 import {useTheme} from '../../context/ThemeContext';
 import {useAppContext} from '../../context/Store';
 import {countPendingOutbox} from '../../db/sqlite';
+import {clearBiometricLogin} from '../../services/BiometricLogin';
 import {safeGoBack} from '../../hooks/NavigationService';
 import {
   accountDeletionErrorMessage,
@@ -104,6 +105,7 @@ const DeleteAccount = () => {
       'Your login and personal details will be deleted now. This cannot be undone.',
       async () => {
         await deleteOwnAccount(password);
+        await clearBiometricLogin();
         await signOut();
       },
     );

@@ -49,6 +49,26 @@ export const loginUser = async (credentials: {
   }
 };
 
+/** Checks a password without touching the current session. Throws when offline. */
+export const verifyPassword = async (
+  tenant: string,
+  email: string,
+  password: string,
+): Promise<boolean> => {
+  try {
+    const response = await createAnonymousAxiosInstance(tenant).post(
+      '/api/auth/token/',
+      {email, password},
+    );
+    return Boolean(response.data?.access);
+  } catch (error: any) {
+    if (error?.response?.status === 401) {
+      return false;
+    }
+    throw error;
+  }
+};
+
 export const verifyOtp = async (email: string, otp: string) => {
   try {
     // Get tenant from storage

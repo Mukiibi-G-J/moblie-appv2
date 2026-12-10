@@ -34,6 +34,14 @@ import {
   type LoginDraftMethod,
 } from '../../utils/loginCredentials';
 import {loginAndRouteAfterCredentials} from '../../utils/postAuthNavigation';
+import {
+  clearBiometricLogin,
+  getBiometricAccount,
+  getBiometricLabel,
+  offerBiometricLogin,
+  readBiometricLogin,
+  type BiometricAccount,
+} from '../../services/BiometricLogin';
 import {showAuthSupportAlert} from '../../utils/authSupport';
 import {isWorkspaceProvisioningError} from '../../services/companyOnboarding.service';
 import {ensureRestaurantPinDeviceForCompany} from '../../storage/restaurantDeviceStorage';
@@ -80,6 +88,10 @@ const Login = () => {
   const [continuing, setContinuing] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState('');
+  const [biometric, setBiometric] = useState<{
+    label: string;
+    account: BiometricAccount;
+  } | null>(null);
   const tenantLookupGenRef = useRef(0);
   const tenantLookupTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
     null,
@@ -187,6 +199,18 @@ const Login = () => {
     }, [loading]),
   );
 
+  const refreshBiometric = useCallback(async () => {
+    const account = await getBiometricAccount();
+    const label = account ? await getBiometricLabel() : null;
+    setBiometric(account && label ? {account, label} : null);
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      void refreshBiometric();
+    }, [refreshBiometric]),
+  );
+
   const goBackToCredentials = useCallback(() => {
     setPassword('');
     setPasswordError('');
@@ -242,6 +266,7 @@ const Login = () => {
         await clearStoredLoginPassword();
         await saveLoginDraft(false);
         setLoading(false);
+        void offerBiometricLogin({tenant: schemaTenant, credential, password});
         return;
       }
 
@@ -281,6 +306,68 @@ const Login = () => {
         text1: 'Login failed',
         text2: errorMessage,
       });
+    }
+  };
+
+  const handleBiometricLogin = async () => {
+    if (!biometric || loading) {
+      return;
+    }
+    const {label} = biometric;
+    setLoading(true);
+    try {
+      const result = await readBiometricLogin(label);
+      if (result.status === 'cancelled') {
+        return;
+      }
+      if (result.status !== 'ok') {
+        Toast.show({
+          type: 'error',
+          text1: `Could not use ${label}`,
+          text2:
+            result.status === 'locked'
+              ? 'Try again, or sign in with your password.'
+              : 'Sign in with your password to set it up again.',
+        });
+        return;
+      }
+
+      const saved = result.credentials;
+      await AsyncStorage.setItem('tenant', saved.tenant);
+      const loginResult = await loginAndRouteAfterCredentials({
+        context: context ?? null,
+        navigation,
+        ...saved,
+      });
+      if (loginResult === 'failed') {
+        throw new Error('Please try again.');
+      }
+      await AsyncStorage.multiSet([
+        [LOGIN_DRAFT_TENANT, saved.tenant],
+        [LOGIN_DRAFT_EMAIL, saved.credential],
+        [
+          LOGIN_DRAFT_LOGIN_METHOD,
+          resolveLoginMethodFromCredential(saved.credential),
+        ],
+      ]);
+    } catch (error: any) {
+      // The saved password no longer works (changed, or account disabled).
+      const rejected = error?.response?.status === 401;
+      if (rejected) {
+        await clearBiometricLogin();
+      }
+      Toast.show({
+        type: 'error',
+        text1: rejected ? 'Sign in with your password' : 'Login failed',
+        text2: rejected
+          ? `Your saved login was not accepted, so ${label} is now off.`
+          : isWorkspaceProvisioningError(error)
+          ? 'Your company is still being set up. Try again shortly.'
+          : error?.message || 'An error occurred. Please try again.',
+      });
+    } finally {
+      setLoading(false);
+      await refreshBiometric();
     }
   };
 
@@ -449,6 +536,41 @@ const Login = () => {
         ? () => navigation.goBack()
         : undefined;
 
+  const showBiometric =
+    !!biometric &&
+    (step === 1 ||
+      biometric.account.credential.toLowerCase() ===
+        resolveLoginCredential().toLowerCase());
+  const biometricButton =
+    biometric && showBiometric ? (
+      <TouchableOpacity
+        style={[
+          styles.biometricButton,
+          {borderColor: colors.accent},
+          loading && styles.loginButtonDisabled,
+        ]}
+        onPress={() => void handleBiometricLogin()}
+        disabled={loading || continuing}
+        activeOpacity={0.88}
+        accessibilityRole="button"
+        accessibilityLabel={`Sign in with ${biometric.label} as ${biometric.account.credential}`}>
+        {loading && step === 1 ? (
+          <ActivityIndicator color={colors.accent} />
+        ) : (
+          <>
+            <Text style={[styles.biometricText, {color: colors.accent}]}>
+              Sign in with {biometric.label}
+            </Text>
+            <Text
+              style={[styles.biometricAccount, {color: colors.textSecondary}]}
+              numberOfLines={1}>
+              {biometric.account.credential}
+            </Text>
+          </>
+        )}
+      </TouchableOpacity>
+    ) : null;
+
   const identitySubtitle = (
     <View style={styles.identityRow}>
       <Text
@@ -574,7 +696,7 @@ const Login = () => {
               continuing && styles.loginButtonDisabled,
             ]}
             onPress={continueToPassword}
-            disabled={continuing}
+            disabled={continuing || loading}
             activeOpacity={0.88}>
             {continuing ? (
               <ActivityIndicator color={COLORS.white} />
@@ -582,6 +704,8 @@ const Login = () => {
               <Text style={styles.continueButtonText}>Continue</Text>
             )}
           </TouchableOpacity>
+
+          {biometricButton}
 
           <View style={styles.signupContainer}>
             <Text style={[styles.signupText, {color: colors.textSecondary}]}>
@@ -648,6 +772,8 @@ const Login = () => {
               <Text style={styles.loginButtonText}>Sign in</Text>
             )}
           </TouchableOpacity>
+
+          {biometricButton}
         </>
       )}
     </AuthLayout>
@@ -712,6 +838,24 @@ const styles = StyleSheet.create({
     fontSize: ao.typo.body,
     fontWeight: '600',
     letterSpacing: 0.3,
+  },
+  biometricButton: {
+    marginTop: ao.spacing.md,
+    minHeight: 56,
+    borderRadius: radii.full,
+    borderWidth: 1.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: ao.spacing.lg,
+    paddingVertical: 8,
+  },
+  biometricText: {
+    fontSize: ao.typo.body,
+    fontWeight: '600',
+  },
+  biometricAccount: {
+    fontSize: ao.typo.micro,
+    marginTop: 2,
   },
   signupContainer: {
     flexDirection: 'row',
