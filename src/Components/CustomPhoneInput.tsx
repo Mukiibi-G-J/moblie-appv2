@@ -21,6 +21,8 @@ function normalizeUgandaNationalInput(raw: string): string {
 }
 
 interface CustomPhoneInputProps {
+    /** Set to "tel" where users enter their own number, so the phone can suggest it. */
+    autoComplete?: "tel";
     value: string;
     onChangeText: (text: string) => void;
     containerStyle?: object;
@@ -52,6 +54,7 @@ const CustomPhoneInput = forwardRef((props: CustomPhoneInputProps, ref) => {
                 value={props.value}
                 onChangeText={handleChangeText}
                 keyboardType="phone-pad"
+                autoComplete={props.autoComplete}
                 placeholder="Enter phone number"
                 placeholderTextColor={COLORS.gray}
             />

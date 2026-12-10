@@ -462,7 +462,7 @@ const SignUp = ({navigation}: {navigation?: any}) => {
             autoCompleteType: "email" as const,
             errorMsg: errors.emailError,
             onChange: (value: string) => {
-                utils.validateEmail(value, (msg) =>
+                utils.validateEmail(value.trim(), (msg) =>
                     setErrors({ ...errors, emailError: msg }),
                 );
                 setForm({ ...form, email: value });
@@ -659,6 +659,7 @@ const SignUp = ({navigation}: {navigation?: any}) => {
                                     label={fields[1].label}
                                     value={fields[1].value}
                                     keyboardType="email-address"
+                                    autoComplete="email"
                                     autoCapitalize="none"
                                     onChangeText={(t) => fields[1].onChange(t)}
                                     error={fields[1].errorMsg || undefined}
@@ -789,6 +790,7 @@ const SignUp = ({navigation}: {navigation?: any}) => {
                                     value={phoneNumber}
                                     onChangeText={setPhoneNumber}
                                     onValidationChange={setIsPhoneValid}
+                                    autoComplete="tel"
                                     containerStyle={{ marginTop: 8 }}
                                     textInputStyle={{ ...FONTS.body3 }}
                                 />

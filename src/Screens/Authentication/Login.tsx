@@ -661,6 +661,7 @@ const Login = () => {
                 />
               }
               keyboardType="email-address"
+              autoComplete="email"
               autoCapitalize="none"
             />
           ) : loginMethod === 'phone' ? (
@@ -672,6 +673,7 @@ const Login = () => {
                 value={phoneNumber}
                 onChangeText={setPhoneNumber}
                 onValidationChange={setIsPhoneValid}
+                autoComplete="tel"
               />
               {!isPhoneValid && phoneNumber.length > 0 ? (
                 <Text style={[styles.phoneError, {color: COLORS.error}]}>
@@ -731,6 +733,8 @@ const Login = () => {
             error={passwordError}
             helpText="Minimum 8 characters"
             secureTextEntry={!showPassword}
+            autoComplete="current-password"
+            autoCapitalize="none"
             endIcon={
               <TouchableOpacity
                 onPress={() => setShowPassword(!showPassword)}
